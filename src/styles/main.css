@@ -14,7 +14,7 @@
   /* Structure & Type 30% — Lunar Platinum & Cold Steel */
   --text-primary: #EEF2F8;
   --text-secondary: #A0AABF;
-  --text-muted: #6C778E;
+  --text-muted: #8693AD;
   --border-subtle: rgba(238, 242, 248, 0.085);
   --border-strong: rgba(238, 242, 248, 0.16);
 
@@ -92,6 +92,14 @@ button {
 :focus-visible {
   outline: 2px solid var(--accent-soft);
   outline-offset: 3px;
+}
+
+.faq-question:focus-visible,
+.gallery-thumb:focus-visible,
+.swatch-card:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+  border-color: var(--border-accent);
 }
 
 .skip-link {
@@ -2080,18 +2088,114 @@ button {
     padding: 14px;
   }
 
+  .lightbox-close {
+    position: static;
+    align-self: flex-end;
+  }
+
   .lightbox-stage {
     gap: 8px;
+  }
+
+  .lightbox-stage img {
+    max-width: calc(100% - 104px);
+    max-height: 68vh;
   }
 
   .lightbox-btn {
     width: 44px;
     height: 44px;
   }
+
+  .lang-btn {
+    min-width: 42px;
+    min-height: 40px;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+  }
+
+  .email-box,
+  .legal-passport,
+  .fact-value,
+  .spec-value,
+  .doc-card code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .brand-link {
+    gap: 9px;
+  }
+
+  .brand-mark-wrap {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-wordmark {
+    font-size: 13.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .lang-btn {
+    min-width: 38px;
+    padding: 0 9px;
+  }
+
+  .hero-title {
+    font-size: 27px;
+  }
+
+  .brand-kit-grid,
+  .project-meta-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .press-shots-portrait,
+  .gallery-grid-portrait {
+    gap: 10px;
+  }
+
+  .lightbox {
+    padding: 10px;
+  }
+
+  .lightbox-stage {
+    gap: 6px;
+  }
+
+  .lightbox-stage img {
+    max-width: calc(100% - 92px);
+  }
+
+  .lightbox-btn {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }

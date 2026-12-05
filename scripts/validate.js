@@ -157,6 +157,31 @@ function validateDist(options = {}) {
     }
     if (!/<meta\s+property="og:image"\s+content="https:\/\/[^"]+"/i.test(content)) {
       errors.push(`Missing og:image in ${relName}`);
+    } else {
+      const ogImgMatch = content.match(/<meta\s+property="og:image"\s+content="https:\/\/[^/]+(\/[^"]+)"/i);
+      if (!ogImgMatch) {
+        errors.push(`Invalid og:image URL (missing asset path) in ${relName}`);
+      } else {
+        const ogResolved = resolveDistTarget(distDir, htmlFile, ogImgMatch[1]);
+        if (!ogResolved.ok) {
+          errors.push(`Broken og:image asset in ${relName}: ${ogResolved.reason}`);
+        }
+      }
+    }
+    if (!/<meta\s+property="og:image:width"\s+content="\d+"/i.test(content)) {
+      errors.push(`Missing og:image:width in ${relName}`);
+    }
+    if (!/<meta\s+property="og:image:height"\s+content="\d+"/i.test(content)) {
+      errors.push(`Missing og:image:height in ${relName}`);
+    }
+    if (!/<meta\s+property="og:image:alt"\s+content="[^"]+"/i.test(content)) {
+      errors.push(`Missing og:image:alt in ${relName}`);
+    }
+    if (!/<meta\s+name="twitter:card"\s+content="summary_large_image"/i.test(content)) {
+      errors.push(`Missing twitter:card in ${relName}`);
+    }
+    if (!/<meta\s+name="twitter:image"\s+content="https:\/\/[^"]+"/i.test(content)) {
+      errors.push(`Missing twitter:image in ${relName}`);
     }
 
     if (/lorem\s+ipsum/i.test(content) || /\b(?:TODO|TBD):/i.test(content)) {

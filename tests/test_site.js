@@ -10,7 +10,8 @@ const {
   escapeHtml,
   sanitizeUrl,
   assertNoForbiddenBrand,
-  readJsonFile
+  readJsonFile,
+  readImageDimensions
 } = require("../scripts/utils");
 const { buildSite } = require("../scripts/build");
 const { validateDist } = require("../scripts/validate");
@@ -67,12 +68,34 @@ async function runTests() {
     assert.doesNotThrow(() => assertNoForbiddenBrand("Velavant Porubezhye Subterra", "test"));
   });
 
+  test("readImageDimensions detects PNG, JPEG, and WebP sizes", () => {
+    const pngDims = readImageDimensions(path.join(ROOT_DIR, "assets", "brand", "velavant_logo_512.png"));
+    assert.deepEqual(pngDims, { width: 512, height: 512 });
+
+    const ogDims = readImageDimensions(path.join(ROOT_DIR, "assets", "brand", "velavant_og_1200x630.jpg"));
+    assert.deepEqual(ogDims, { width: 1200, height: 630 });
+
+    const porOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "porubezhye", "og.jpg"));
+    assert.deepEqual(porOg, { width: 1200, height: 630 });
+
+    const subOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "subterra", "og.jpg"));
+    assert.deepEqual(subOg, { width: 1200, height: 630 });
+
+    const webpDims = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "porubezhye", "icon.webp"));
+    assert.ok(webpDims && webpDims.width > 0 && webpDims.height > 0, "Expected valid WebP dimensions");
+  });
+
   test("buildSite + validateDist pass cleanly in isolated temp dir", () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-site-test-"));
     try {
       const built = buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
-      assert.ok(built.routesCount >= 10, `Expected >= 10 routes, got ${built.routesCount}`);
+      assert.ok(built.routesCount >= 14, `Expected >= 14 routes, got ${built.routesCount}`);
       assert.equal(fs.readFileSync(path.join(tmpDir, "CNAME"), "utf8").trim(), "velavant.ru");
+
+      const homeHtml = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
+      assert.ok(homeHtml.includes("velavant_og_1200x630.jpg"), "Home should use 1200x630 OG image");
+      assert.ok(homeHtml.includes('property="og:image:width" content="1200"'));
+      assert.ok(homeHtml.includes('property="og:image:height" content="630"'));
 
       const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDir });
       assert.equal(report.ok, true, `Validation errors: ${report.errors.join("; ")}`);

@@ -8,7 +8,8 @@ const {
   readJsonFile,
   writeFileEnsuringDir,
   copyDirRecursive,
-  prefixPath
+  prefixPath,
+  readImageDimensions
 } = require("./utils");
 const { renderLayout } = require("../src/templates/layout");
 const {
@@ -79,6 +80,25 @@ function buildSite(options = {}) {
   );
 
   const sitemapRoutes = [];
+  const defaultOgImage = site.brandAssets.ogImage || site.brandAssets.logo512;
+  const ogDimCache = new Map();
+
+  const normalizedDistDir = path.resolve(distDir);
+  const resolveOgMeta = (relImagePath, ogImageAlt) => {
+    const imgPath = relImagePath || defaultOgImage;
+    if (!ogDimCache.has(imgPath)) {
+      const absImg = path.resolve(distDir, imgPath.replace(/^\/+/, ""));
+      const isInsideDist = absImg.startsWith(normalizedDistDir + path.sep);
+      ogDimCache.set(imgPath, isInsideDist ? readImageDimensions(absImg) : null);
+    }
+    const dims = ogDimCache.get(imgPath);
+    return {
+      ogImage: imgPath,
+      ogImageWidth: dims ? dims.width : undefined,
+      ogImageHeight: dims ? dims.height : undefined,
+      ogImageAlt
+    };
+  };
 
   const writeRouteHtml = (routePath, html, includeInSitemap = true) => {
     const cleanRoute = routePath === "/" ? "" : routePath.replace(/^\/|\/$/g, "");
@@ -103,7 +123,7 @@ function buildSite(options = {}) {
       canonicalPath: route,
       altRuPath: "/",
       altEnPath: "/en/",
-      ogImage: site.brandAssets.logo512,
+      ...resolveOgMeta(defaultOgImage, t.siteTitle),
       activeNav: "games",
       bodyHtml: renderHomePage(site, projects, lang)
     });
@@ -123,7 +143,7 @@ function buildSite(options = {}) {
         canonicalPath: route,
         altRuPath: `/projects/${project.slug}/`,
         altEnPath: `/en/projects/${project.slug}/`,
-        ogImage: project.assets.ogImage || site.brandAssets.logo512,
+        ...resolveOgMeta(project.assets.ogImage || defaultOgImage, `${loc.fullTitle || loc.title} — ${site.brand}`),
         activeNav: project.status === "released" ? "games" : "indev",
         bodyHtml: renderProjectPage(site, project, lang)
       });
@@ -145,7 +165,7 @@ function buildSite(options = {}) {
         canonicalPath: supportRoute,
         altRuPath: "/support/",
         altEnPath: "/en/support/",
-        ogImage: site.brandAssets.logo512,
+        ...resolveOgMeta(defaultOgImage, `${t.nav.support} — ${site.brand}`),
         activeNav: "support",
         bodyHtml: renderSupportPage(site, projects, lang)
       })
@@ -162,7 +182,7 @@ function buildSite(options = {}) {
         canonicalPath: pressRoute,
         altRuPath: "/press/",
         altEnPath: "/en/press/",
-        ogImage: site.brandAssets.logo512,
+        ...resolveOgMeta(defaultOgImage, `${t.nav.press} — ${site.brand}`),
         activeNav: "press",
         bodyHtml: renderPressPage(site, projects, lang)
       })
@@ -180,7 +200,7 @@ function buildSite(options = {}) {
       canonicalPath: "/privacy/",
       altRuPath: "/privacy/#ru",
       altEnPath: "/privacy/#en",
-      ogImage: site.brandAssets.logo512,
+      ...resolveOgMeta(defaultOgImage, `Privacy Policy — ${site.brand}`),
       activeNav: "privacy",
       bodyHtml: renderPrivacyIndexPage(site, projects)
     })
@@ -201,7 +221,7 @@ function buildSite(options = {}) {
         canonicalPath: route,
         altRuPath: `${route}#ru`,
         altEnPath: `${route}#en`,
-        ogImage: project.assets.ogImage || site.brandAssets.logo512,
+        ...resolveOgMeta(project.assets.ogImage || defaultOgImage, `${project.en.title} — Privacy Policy · ${site.brand}`),
         activeNav: "privacy",
         bodyHtml: renderProjectPrivacyPage(site, project)
       })
@@ -219,7 +239,7 @@ function buildSite(options = {}) {
       canonicalPath: "/terms/",
       altRuPath: "/terms/#ru",
       altEnPath: "/terms/#en",
-      ogImage: site.brandAssets.logo512,
+      ...resolveOgMeta(defaultOgImage, `Terms of Use — ${site.brand}`),
       activeNav: "privacy",
       bodyHtml: renderTermsPage(site, projects)
     })
@@ -234,7 +254,7 @@ function buildSite(options = {}) {
     canonicalPath: "/404.html",
     altRuPath: "/",
     altEnPath: "/en/",
-    ogImage: site.brandAssets.logo512,
+    ...resolveOgMeta(defaultOgImage, site.i18n.ru.notFound.title),
     activeNav: "",
     bodyHtml: renderNotFoundPage(site)
   });

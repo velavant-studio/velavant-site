@@ -3,25 +3,20 @@
 Последнее обновление: `2026-12-05`
 
 ## Оперативный срез (NOW / NEXT)
-- **NOW (05.12.2026):** Завершён **Этап 3** — полная юридическая редакция под все сторы и 152-ФЗ, `/terms/`, центр поддержки с FAQ и пресс-кит:
-  - Расширены `data/site.json` (секции `legal`, `brandPalette`, `supportPage`, `pressPage` для RU/EN) и `data/projects.json` (полные поля `privacy` для автогенерации политик любых будущих проектов).
-  - Реализованы в `src/templates/pages.js`: полные двуязычные (RU+EN) `/privacy/` (`L526–683`), data-driven `/privacy/<slug>/` (`L685–884`, 8 разделов + паспорт пакета под RuStore, AppGallery, GetApps, Samsung Galaxy Store, Google Play, 152-ФЗ и GDPR), `/terms/` (`L886–1040`), расширенный `/support/` и `/en/support/` (`L1042–1157`: багрепорт-гайд, нативный `<details>` FAQ, блок для модераторов сторов) и `/press/` / `/en/press/` (`L1159–1447`: фактология, копируемые описания, логотипы `1024/512/216/mark`, палитра Deep Indigo & Cold Steel с копированием HEX, скриншоты с лайтбоксом).
-  - Обновлены `src/templates/layout.js` (ссылка `/terms/` в футере), `src/scripts/site.js` (`data-copy-text`), `src/styles/main.css` (`L1355–1760` + responsive), `scripts/build.js` (`14 routes` + `404.html`), `scripts/validate.js` (проверки RU+EN, `support@velavant.ru`, `152-ФЗ`/`GDPR`, `packageId`, отсутствие `lorem ipsum`/`TODO:`) и `tests/test_site.js`.
-  - Приёмка: `build` (`14 routes`), `validate` (`15 HTML pages, 0 errors`), `tests` (`10/10 PASS`, включая тест автогенерации политики нового проекта), живой обход `scripts/serve.js` в headless Edge (`1440×900` и `390×844` по всем новым маршрутам — `0` ошибок консоли, `0` битых картинок, `0 px` overflow, проверены FAQ, копирование HEX и лайтбокс, скрины просмотрены через `read_file`).
-- **NEXT:** **Этап 4** — релизная готовность, адаптив (`360–1440px`), доступность (контраст, `focus-visible`, клавиатурный лайтбокс), OG/Twitter-карточки, `.github/workflows/deploy.yml`, инструкция `docs/DEPLOY_DNS.md` и финальный **Гейт 2** (живой обход всех 14 маршрутов RU/EN + 1 независимое ревью `git diff` через `claude-review` или `role-qa-critic`).
-- **Стыки Этапа 3 → Этапа 4:**
-  - `src/templates/layout.js` (`L62–147`) — проверить `og:image` (сейчас на общих страницах `logo512.png`, на Этапе 4 можно подготовить/проверить OG-карточку `1200×630` для превью в Telegram/VK) и доступность (`focus-visible`, `aria-label`).
-  - `src/styles/main.css` (`L1750–2100`) — аудит адаптива на `360px` (узкие смартфоны), контраста и `focus-visible` по всем компонентам.
-  - `src/scripts/site.js` (`L77–168`) — проверка фокус-трапа/клавиатуры в лайтбоксе и мобильном меню.
-  - `.github/workflows/deploy.yml` и `docs/DEPLOY_DNS.md` — создать workflow автодеплоя `dist/` на GitHub Pages (с сохранением `CNAME: velavant.ru`) и короткую инструкцию привязки A/CNAME записей у регистратора.
+- **NOW (05.12.2026):** Завершён **Этап 4** и пройден финальный **Гейт 2** — сайт **`velavant.ru` v1 полностью готов к релизу на GitHub Pages**:
+  - **OpenGraph / Twitter `1200×630`:** создана фирменная карточка студии `assets/brand/velavant_og_1200x630.jpg` (`1200×630`, `60.4 KB`), проектные `porubezhye/og.jpg` (`124.4 KB`) и `subterra/og.jpg` (`30.5 KB`) приведены к точным `1200×630`; в `scripts/utils.js` добавлен zero-dependency парсер `readImageDimensions` (PNG с проверкой `IHDR`, JPEG, WebP), в `scripts/build.js` (`resolveOgMeta` с защитой от выхода за `distDir`) и `src/templates/layout.js` добавлены `og:image:width/height/alt`, `twitter:image:alt` и `apple-touch-icon`.
+  - **Доступность (a11y) и адаптив `360–1440px`:** `--text-muted` подтянут до `#8693AD` (WCAG AA >= `5.2:1`), добавлены `focus-visible` стили, `animation: none` в `prefers-reduced-motion`, брейкпоинт `@media (max-width: 420px)` и адаптивный лайтбокс на `360px` (`src/styles/main.css`); в `src/scripts/site.js` реализован циклический **focus trap** (`Tab`/`Shift+Tab`) + `Home`/`End` в лайтбоксе, переключение `aria-label` и автозакрытие мобильного меню по клику/фокусу вне шапки и при `resize > 720px`.
+  - **CI/CD и DNS:** добавлены `.github/workflows/deploy.yml` (автосборка `build + validate + test + CNAME check` и деплой `dist/` на GitHub Pages) и пошаговая инструкция [docs/DEPLOY_DNS.md](DEPLOY_DNS.md).
+  - **Финальный Гейт 2:** `build` (`14 routes`), `validate` (`15 HTML pages, 0 errors`), `tests` (`11/11 PASS`), живой обход `scripts/serve.js` в headless Edge по всем `14` маршрутам на `1440×900`, `390×844` и `360×800` (`42/42` проверки, `0` ошибок консоли, `0` битых картинок, `0 px` overflow, проверен focus trap и меню), просмотр всех скриншотов и OG-карточек через `read_file`, независимое ревью `claude-opus-5-5-high` (`PASS_WITH_NOTES`, все 4 замечания закрыты). Подробный отчёт: [docs/qa_release_2026-12-05.md](qa_release_2026-12-05.md).
+- **NEXT:** Релиз v1 готов в репозитории. Дальнейшие действия — на стороне владельца: пуш в GitHub-репозиторий, включение GitHub Pages (`Source: GitHub Actions`) и настройка A/CNAME записей `velavant.ru` по [docs/DEPLOY_DNS.md](DEPLOY_DNS.md). После выхода новых сторов/канала — обновить `data/site.json` / `data/projects.json` и пересобрать.
 
 ## Реестр временных заглушек (Placeholder Debt)
-- `Telegram URL`: поле `telegramUrl` в `data/site.json` пока пустое (кнопка корректно скрыта без битой ссылки; заполнить при появлении публичного канала/чата Velavant).
-- `Ссылки на сторы`: для «Порубежья» задана ссылка на RuStore (`ru.porubezhye.game`); ссылки на AppGallery/GetApps дописать в `data/projects.json` после публикации. Для «Subterra» (`in_dev`) кнопок сторов нет по контракту.
-- ~~`Базовые редакции /privacy/, /support/, /press/` и отсутствие `/terms/`~~ — **закрыто на Этапе 3** (`0` заглушек в юридическом блоке, поддержке и пресс-ките).
+- `Telegram URL`: поле `telegramUrl` в `data/site.json` остаётся пустым до запуска публичного канала/чата Velavant (кнопка корректно скрыта без битой ссылки).
+- `Ссылки на дополнительные сторы`: для «Порубежья» активна ссылка на RuStore (`ru.porubezhye.game`); ссылки на Huawei AppGallery / Xiaomi GetApps / Samsung Galaxy Store дописать в `data/projects.json` после публикации сборок. Для «Subterra» (`in_dev`) кнопок сторов нет по контракту.
+- Все технические, визуальные, юридические и релизные элементы v1 реализованы без заглушек (`0` lorem ipsum / `TODO`).
 
 ## Команды проверки
 - `node scripts/build.js` — сборка статики в `dist/`.
-- `node scripts/validate.js` — валидация ссылок, SEO/OG, `CNAME`, веса ассетов и политик конфиденциальности.
-- `node tests/test_site.js` — автотесты генератора, безопасности и валидатора.
+- `node scripts/validate.js` — валидация ссылок, SEO/OG (`1200×630`), `CNAME`, веса ассетов и политик конфиденциальности.
+- `node tests/test_site.js` — автотесты генератора, безопасности и валидатора (`11/11`).
 - `node scripts/serve.js` — локальный просмотр `http://127.0.0.1:4173`.

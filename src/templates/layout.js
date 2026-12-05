@@ -11,6 +11,9 @@ function renderLayout({
   altRuPath,
   altEnPath,
   ogImage,
+  ogImageWidth,
+  ogImageHeight,
+  ogImageAlt,
   activeNav,
   bodyHtml
 }) {
@@ -26,7 +29,15 @@ function renderLayout({
   const safeCanonical = `${site.baseUrl}${sanitizeUrl(canonicalPath) || "/"}`;
   const safeAltRu = altRuPath ? `${site.baseUrl}${sanitizeUrl(altRuPath)}` : "";
   const safeAltEn = altEnPath ? `${site.baseUrl}${sanitizeUrl(altEnPath)}` : "";
-  const safeOgImage = `${site.baseUrl}${sanitizeUrl(ogImage || site.brandAssets.logo512)}`;
+  const safeOgImage = `${site.baseUrl}${sanitizeUrl(ogImage || site.brandAssets.ogImage || site.brandAssets.logo512)}`;
+  const safeOgAlt = ogImageAlt || title;
+  const ogSizeTags = [
+    ogImageWidth ? `<meta property="og:image:width" content="${escapeHtml(String(ogImageWidth))}">` : "",
+    ogImageHeight ? `<meta property="og:image:height" content="${escapeHtml(String(ogImageHeight))}">` : "",
+    `<meta property="og:image:alt" content="${escapeHtml(safeOgAlt)}">`
+  ]
+    .filter(Boolean)
+    .join("\n  ");
   const safeMark = sanitizeUrl(site.brandAssets.mark);
 
   const navItems = [
@@ -77,11 +88,14 @@ function renderLayout({
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(safeCanonical)}">
   <meta property="og:image" content="${escapeHtml(safeOgImage)}">
+  ${ogSizeTags}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(safeOgImage)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(safeOgAlt)}">
   <link rel="icon" type="image/png" href="${escapeHtml(sanitizeUrl(site.brandAssets.logo216))}">
+  <link rel="apple-touch-icon" href="${escapeHtml(sanitizeUrl(site.brandAssets.logo216))}">
   <link rel="stylesheet" href="/assets/main.css">
 </head>
 <body>
@@ -106,7 +120,7 @@ function renderLayout({
           <a class="lang-btn${isRuActive ? " is-active" : ""}" href="${escapeHtml(ruHref)}"${isRuActive ? ' aria-current="page"' : ""}>RU</a>
           <a class="lang-btn${isEnActive ? " is-active" : ""}" href="${escapeHtml(enHref)}"${isEnActive ? ' aria-current="page"' : ""}>EN</a>
         </div>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="${escapeHtml(t.aria.openMenu)}" aria-expanded="false" aria-controls="mobileNav">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="${escapeHtml(t.aria.openMenu)}" data-open-label="${escapeHtml(t.aria.openMenu)}" data-close-label="${escapeHtml(t.aria.closeMenu)}" aria-expanded="false" aria-controls="mobileNav">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>

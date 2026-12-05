@@ -64,10 +64,15 @@
   // Mobile navigation toggle
   var menuBtn = document.getElementById("mobileMenuBtn");
   var mobileNav = document.getElementById("mobileNav");
+  var siteHeader = document.querySelector(".site-header");
   if (menuBtn && mobileNav) {
+    var openLabel = menuBtn.getAttribute("data-open-label") || menuBtn.getAttribute("aria-label") || "Open menu";
+    var closeLabel = menuBtn.getAttribute("data-close-label") || openLabel;
+
     var setMenuOpen = function (open) {
       mobileNav.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? closeLabel : openLabel);
     };
 
     menuBtn.addEventListener("click", function () {
@@ -78,6 +83,26 @@
       link.addEventListener("click", function () {
         setMenuOpen(false);
       });
+    });
+
+    document.addEventListener("click", function (ev) {
+      if (!mobileNav.classList.contains("is-open")) return;
+      if (siteHeader && !siteHeader.contains(ev.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("focusin", function (ev) {
+      if (!mobileNav.classList.contains("is-open")) return;
+      if (siteHeader && !siteHeader.contains(ev.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 720 && mobileNav.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
     });
 
     document.addEventListener("keydown", function (ev) {
@@ -98,6 +123,7 @@
     var lbClose = document.getElementById("lightboxClose");
     var lbPrev = document.getElementById("lightboxPrev");
     var lbNext = document.getElementById("lightboxNext");
+    var focusables = [lbClose, lbPrev, lbNext].filter(Boolean);
     var currentIndex = 0;
     var lastFocused = null;
 
@@ -162,6 +188,22 @@
       } else if (ev.key === "ArrowRight") {
         ev.preventDefault();
         renderSlide(currentIndex + 1);
+      } else if (ev.key === "Home") {
+        ev.preventDefault();
+        renderSlide(0);
+      } else if (ev.key === "End") {
+        ev.preventDefault();
+        renderSlide(items.length - 1);
+      } else if (ev.key === "Tab" && focusables.length) {
+        var idx = focusables.indexOf(document.activeElement);
+        ev.preventDefault();
+        if (ev.shiftKey) {
+          var prevIdx = idx <= 0 ? focusables.length - 1 : idx - 1;
+          focusables[prevIdx].focus();
+        } else {
+          var nextIdx = idx < 0 || idx >= focusables.length - 1 ? 0 : idx + 1;
+          focusables[nextIdx].focus();
+        }
       }
     });
   }

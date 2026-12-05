@@ -15,6 +15,6 @@
 - [x] [код] Реализовать страницы `/support/` (`support@velavant.ru` с копированием в 1 клик, Telegram, FAQ) и `/press/` (пакет логотипов Velavant `1024/512/216/mark`, фактология студии и скриншоты проектов).
 - [x] [приёмка] Проверить полноту RU+EN юридических страниц, стабильность URL и отсутствие заглушек.
 
-### [~] Этап 4: Релизная готовность, SEO/OG, GitHub Pages CI и финальный Гейт 2
-- [ ] [код] Довести адаптив (`360–1440px`), доступность (контраст, `focus-visible`, `prefers-reduced-motion`, клавиатурный лайтбокс), OpenGraph/Twitter-карточки для превью в Telegram/VK, оптимизацию изображений, добавить `.github/workflows/deploy.yml` и инструкцию привязки DNS `velavant.ru` (`docs/DEPLOY_DNS.md`), закрыть `Placeholder Debt`.
-- [ ] [приёмка] Финальный Гейт 2: чистая сборка `build + validate + test`, живой обход всех маршрутов RU/EN в браузере (desktop + mobile, `0` ошибок консоли), просмотр скриншотов через `read_file` и 1 независимое ревью `git diff` (`claude-review` / `role-qa-critic`).
+### [x] Этап 4: Релизная готовность, SEO/OG, GitHub Pages CI и финальный Гейт 2
+- [x] [код] Довести адаптив (`360–1440px`), доступность (контраст, `focus-visible`, `prefers-reduced-motion`, клавиатурный лайтбокс), OpenGraph/Twitter-карточки для превью в Telegram/VK, оптимизацию изображений, добавить `.github/workflows/deploy.yml` и инструкцию привязки DNS `velavant.ru` (`docs/DEPLOY_DNS.md`), закрыть `Placeholder Debt`.
+- [x] [приёмка] Финальный Гейт 2: чистая сборка `build + validate + test`, живой обход всех маршрутов RU/EN в браузере (desktop + mobile, `0` ошибок консоли), просмотр скриншотов через `read_file` и 1 независимое ревью `git diff` (`claude-review` / `role-qa-critic`).

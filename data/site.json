@@ -34,7 +34,8 @@
     "mark": "/assets/brand/velavant_mark_512.png",
     "logo512": "/assets/brand/velavant_logo_512.png",
     "logo1024": "/assets/brand/velavant_logo_1024.png",
-    "logo216": "/assets/brand/velavant_logo_216.png"
+    "logo216": "/assets/brand/velavant_logo_216.png",
+    "ogImage": "/assets/brand/velavant_og_1200x630.jpg"
   },
   "i18n": {
     "ru": {

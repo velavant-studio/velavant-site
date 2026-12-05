@@ -1,7 +1,7 @@
 # MAP — `velavant-site` (`velavant.ru`)
 
 ## Структура репозитория
-- `assets/brand/` — фирменные логотипы и знак Velavant (`velavant_logo_{1024,512,216}.png`, `velavant_mark_512.png`, скопированы из `K:\DEV\brand\velavant\`).
+- `assets/brand/` — фирменные логотипы, знак и OG-карточка Velavant (`velavant_logo_{1024,512,216}.png`, `velavant_mark_512.png`, `velavant_og_1200x630.jpg`).
 - `assets/projects/` — оптимизированные WebP/JPG обложки и скриншоты проектов (`porubezhye/` — 10 файлов `<= 183 КБ`, `subterra/` — 8 файлов `<= 118 КБ`).
 - `data/site.json` — глобальный конфиг студии (домен `velavant.ru`, `support@velavant.ru`, Telegram, меню, SEO/OG, метаданные RU/EN).
 - `data/projects.json` — реестр проектов Velavant (`porubezhye`, `subterra`; статус `released | in_dev`, описания RU/EN, фичи, скрины, ссылки на сторы, параметры для `/privacy/<slug>/`).
@@ -13,7 +13,7 @@
 - `tests/test_site.js` — автотесты генератора, экранирования, маршрутов и валидатора.
 - `.github/workflows/deploy.yml` — автодеплой `dist/` на GitHub Pages при пуше в `main`.
 - `dev/` — эталонный визуальный макет/якорь этапа 1 (`anchor.html` / `anchor_desktop.png` / `anchor_mobile.png`).
-- `docs/` — `VISION.md`, `MAP.md`, `PROJECT_STATE.md`, `ROADMAP.md`, `decisions/`, `tasks/`.
+- `docs/` — `VISION.md`, `MAP.md`, `PROJECT_STATE.md`, `ROADMAP.md`, `DEPLOY_DNS.md`, `qa_release_2026-12-05.md`, `decisions/`, `tasks/`.
 
 ## Команды
 - Сборка: `node scripts/build.js`
