@@ -95,6 +95,7 @@ function validateDist(options = {}) {
     "/",
     "/en/",
     "/privacy/",
+    "/terms/",
     "/support/",
     "/en/support/",
     "/press/",
@@ -158,10 +159,33 @@ function validateDist(options = {}) {
       errors.push(`Missing og:image in ${relName}`);
     }
 
-    // Check bilingual privacy requirement
-    if (relName === "privacy/index.html" || /^privacy\/[^/]+\/index\.html$/.test(relName)) {
+    if (/lorem\s+ipsum/i.test(content) || /\b(?:TODO|TBD):/i.test(content)) {
+      errors.push(`Placeholder text detected in ${relName}`);
+    }
+
+    // Check bilingual legal pages requirement (/privacy/, /privacy/<slug>/, /terms/)
+    const isPrivacyIndex = relName === "privacy/index.html";
+    const projectPrivacyMatch = relName.match(/^privacy\/([^/]+)\/index\.html$/);
+    const isTermsPage = relName === "terms/index.html";
+
+    if (isPrivacyIndex || projectPrivacyMatch || isTermsPage) {
       if (!/lang="ru"/i.test(content) || !/lang="en"/i.test(content)) {
-        errors.push(`Privacy page must include both RU and EN sections: ${relName}`);
+        errors.push(`Legal page must include both RU and EN sections: ${relName}`);
+      }
+      if (!content.includes(site.email)) {
+        errors.push(`Legal page missing developer contact email (${site.email}): ${relName}`);
+      }
+      if (isPrivacyIndex || projectPrivacyMatch) {
+        if (!content.includes("152-ФЗ") || !content.includes("GDPR")) {
+          errors.push(`Privacy page must reference 152-ФЗ and GDPR compliance: ${relName}`);
+        }
+      }
+      if (projectPrivacyMatch) {
+        const slug = projectPrivacyMatch[1];
+        const proj = projects.find((p) => p.slug === slug);
+        if (proj && proj.packageId && !content.includes(proj.packageId)) {
+          errors.push(`Project privacy page missing packageId "${proj.packageId}": ${relName}`);
+        }
       }
     }
 

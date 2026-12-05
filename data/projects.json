@@ -101,12 +101,48 @@
       }
     ],
     "privacy": {
+      "effectiveDate": "2026-12-05",
+      "effectiveDateDisplay": {
+        "ru": "5 декабря 2026 г.",
+        "en": "December 5, 2026"
+      },
       "collectsData": false,
       "offlineOnly": true,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
       "permissionsCount": 0,
+      "storesTargeted": [
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store",
+        "Google Play"
+      ],
       "summary": {
         "ru": "Игра полностью автономна: 0 разрешений Android, без учётных записей, рекламы, покупок и сторонних SDK-трекеров. Прогресс хранится локально на устройстве.",
         "en": "100% offline game: 0 Android permissions, no accounts, no ads, no in-app purchases, and zero third-party tracking SDKs. Saves are stored locally on your device."
+      },
+      "permissions": {
+        "ru": [
+          "Приложение не запрашивает ни одного системного разрешения Android (0 разрешений: без доступа к интернету, геолокации, камере, микрофону, контактам, телефонной книге или внешнему хранилищу)."
+        ],
+        "en": [
+          "The application requests zero Android system permissions (0 permissions: no internet, location, camera, microphone, contacts, phone state, or external storage access)."
+        ]
+      },
+      "storage": {
+        "ru": "Файлы сохранений кампании, настроек и «Свитка деяний» создаются и хранятся исключительно локально в изолированной памяти приложения на устройстве пользователя. Они никогда не отправляются на внешние серверы и полностью удаляются при очистке данных приложения или его деинсталляции в настройках ОС.",
+        "en": "Campaign saves, settings, and Chronicle records are stored exclusively on the user's device inside the application's private sandboxed storage. They are never transmitted to external servers and are deleted automatically when you clear app data or uninstall the game."
+      },
+      "networkAndThirdParties": {
+        "ru": "В игру не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Приложение не устанавливает сетевых соединений. Магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) могут самостоятельно обрабатывать технические данные загрузки и обновлений согласно собственным политикам конфиденциальности.",
+        "en": "The game contains no advertising networks, analytics SDKs, telemetry modules, crash reporters, or social plugins, and makes no network connections. App stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) may independently process technical installation and update metadata under their own privacy policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг игры — 12+. Поскольку приложение не собирает никаких персональных данных и не имеет сетевых функций, оно не осуществляет сбор сведений о детях и соответствует требованиям 152-ФЗ, COPPA и GDPR в части защиты несовершеннолетних.",
+        "en": "The game carries a 12+ age rating. Because the app collects zero personal data and has no network features, it never knowingly collects information from children and complies with COPPA, GDPR, and Russian Federal Law No. 152-FZ."
       }
     },
     "ru": {
@@ -297,12 +333,50 @@
     },
     "stores": [],
     "privacy": {
+      "effectiveDate": "2026-12-05",
+      "effectiveDateDisplay": {
+        "ru": "5 декабря 2026 г.",
+        "en": "December 5, 2026"
+      },
       "collectsData": false,
       "offlineOnly": false,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
       "permissionsCount": 0,
+      "storesTargeted": [
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store",
+        "Google Play"
+      ],
       "summary": {
         "ru": "Проект находится в активной разработке. В автономном режиме данные хранятся только локально; сетевой кооперативный режим использует минимальный технический обмен для синхронизации сессии без рекламы и профилирования.",
         "en": "Currently in active development. Standalone mode stores progress locally on device; optional online play uses minimal technical session sync with zero ad networks or user profiling."
+      },
+      "permissions": {
+        "ru": [
+          "Автономный режим не требует пользовательских разрешений (камера, микрофон, геолокация, контакты и файлы устройства не запрашиваются).",
+          "Опциональный сетевой кооперативный режим использует только базовый сетевой доступ ОС для синхронизации игровой сессии."
+        ],
+        "en": [
+          "Standalone mode requires no sensitive user permissions (camera, microphone, location, contacts, and personal files are never requested).",
+          "Optional online co-op mode uses only standard OS network connectivity required to synchronize the active game session."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс шелтера, хроники вылазок и настройки хранятся локально в защищённом каталоге приложения на устройстве пользователя и удаляются при деинсталляции приложения. Если к публичному релизу добавятся облачные сохранения или кооперативные профили, данный раздел будет обновлён до их запуска.",
+        "en": "Shelter progress, expedition chronicles, and settings are stored locally in the application's private device storage and are removed upon uninstallation. If cloud saves or co-op profiles are introduced prior to public release, this policy will be updated beforehand."
+      },
+      "networkAndThirdParties": {
+        "ru": "В проект не встраиваются рекламные сети, брокеры данных и коммерческие трекеры поведения. При использовании опционального сетевого режима передаются только минимальные технические пакеты состояния игровой сессии. Установка через магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) регулируется политиками соответствующих площадок.",
+        "en": "No advertising networks, data brokers, or commercial behavioral trackers are integrated into the project. Optional online sessions exchange only minimal technical game-state packets. Downloads through app stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) are governed by each store's own privacy policy."
+      },
+      "children": {
+        "ru": "Целевой возрастной рейтинг проекта — 16+. Студия не собирает осознанно персональные данные детей до 13/16 лет. Если вы считаете, что ребёнок направил нам персональные сведения по электронной почте, свяжитесь с support@velavant.ru для их немедленного удаления.",
+        "en": "The target age rating is 16+. Velavant does not knowingly collect personal data from children under 13/16. If you believe a child has shared personal information via support email, contact support@velavant.ru for immediate removal."
       }
     },
     "ru": {

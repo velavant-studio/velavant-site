@@ -16,6 +16,7 @@ const {
   renderProjectPage,
   renderPrivacyIndexPage,
   renderProjectPrivacyPage,
+  renderTermsPage,
   renderSupportPage,
   renderPressPage,
   renderNotFoundPage
@@ -187,13 +188,16 @@ function buildSite(options = {}) {
 
   for (const project of projects) {
     const route = `/privacy/${project.slug}/`;
+    const privDesc =
+      (project.privacy && project.privacy.summary && project.privacy.summary.en) ||
+      `Bilingual RU/EN Privacy Policy for ${project.en.title} (${project.packageId || project.slug}) by ${site.brand}.`;
     writeRouteHtml(
       route,
       renderLayout({
         site,
         lang: "ru",
         title: `${project.ru.title} / ${project.en.title} — Privacy Policy · ${site.brand}`,
-        description: project.privacy.summary.en,
+        description: privDesc,
         canonicalPath: route,
         altRuPath: `${route}#ru`,
         altEnPath: `${route}#en`,
@@ -203,6 +207,23 @@ function buildSite(options = {}) {
       })
     );
   }
+
+  // Bilingual Terms of Use (RU + EN on canonical /terms/)
+  writeRouteHtml(
+    "/terms/",
+    renderLayout({
+      site,
+      lang: "ru",
+      title: `Terms of Use / Условия использования — ${site.brand}`,
+      description: `Bilingual RU/EN Terms of Use for ${site.brand} (${site.domain}), games, applications, and official press kit.`,
+      canonicalPath: "/terms/",
+      altRuPath: "/terms/#ru",
+      altEnPath: "/terms/#en",
+      ogImage: site.brandAssets.logo512,
+      activeNav: "privacy",
+      bodyHtml: renderTermsPage(site, projects)
+    })
+  );
 
   // 404.html
   const notFoundHtml = renderLayout({

@@ -19,16 +19,30 @@
     btn.addEventListener("click", function () {
       var email = btn.getAttribute("data-copy-email") || "support@velavant.ru";
       var copiedText = btn.getAttribute("data-copied-text") || email;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(
-          function () { showToast(copiedText); },
-          function () { fallbackCopy(email, copiedText); }
-        );
-      } else {
-        fallbackCopy(email, copiedText);
-      }
+      copyToClipboard(email, copiedText);
     });
   });
+
+  // Generic copy text / swatch buttons (press kit copy & HEX palette)
+  document.querySelectorAll("[data-copy-text]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy-text") || "";
+      if (!text) return;
+      var copiedText = btn.getAttribute("data-copied-text") || text;
+      copyToClipboard(text, copiedText);
+    });
+  });
+
+  function copyToClipboard(text, copiedText) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { showToast(copiedText); },
+        function () { fallbackCopy(text, copiedText); }
+      );
+    } else {
+      fallbackCopy(text, copiedText);
+    }
+  }
 
   function fallbackCopy(text, copiedText) {
     var area = document.createElement("textarea");

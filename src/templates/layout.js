@@ -134,6 +134,7 @@ ${bodyHtml}
         <a href="${escapeHtml(releasesUrl)}">${escapeHtml(t.nav.games)}</a>
         <a href="${escapeHtml(supportUrl)}">${escapeHtml(t.nav.support)}</a>
         <a href="${escapeHtml(privacyUrl)}">${escapeHtml(t.nav.privacy)}</a>
+        <a href="/terms/">${escapeHtml(t.nav.terms || "Terms")}</a>
         <a href="${escapeHtml(pressUrl)}">${escapeHtml(t.nav.press)}</a>
       </div>
     </div>

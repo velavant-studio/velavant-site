@@ -7,8 +7,8 @@
 - `data/projects.json` — реестр проектов Velavant (`porubezhye`, `subterra`; статус `released | in_dev`, описания RU/EN, фичи, скрины, ссылки на сторы, параметры для `/privacy/<slug>/`).
 - `src/` — шаблоны HTML (`templates/layout.js`, `templates/pages.js`), стили (`styles/main.css` — палитра B), клиентский JS (`scripts/site.js`: лайтбокс, мобильное меню, копирование почты).
 - `scripts/utils.js` — `escapeHtml`, `sanitizeUrl`, проверка изоляции брендов и файловые утилиты.
-- `scripts/build.js` — генератор статики из `data/` + `src/` + `assets/` в `dist/` (13 маршрутов + `404.html`, `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`).
-- `scripts/validate.js` — валидатор собранного `dist/` (внутренние ссылки, обязательные файлы, HTML-экранирование, RU+EN политики, отсутствие упоминаний `balzak`).
+- `scripts/build.js` — генератор статики из `data/` + `src/` + `assets/` в `dist/` (14 маршрутов, включая `/terms/`, + `404.html`, `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`).
+- `scripts/validate.js` — валидатор собранного `dist/` (внутренние ссылки, обязательные файлы, HTML-экранирование, RU+EN политики и `/terms/` под 152-ФЗ/GDPR, отсутствие заглушек и упоминаний `balzak`).
 - `scripts/serve.js` — локальный HTTP-сервер статики `dist/` (`http://127.0.0.1:4173`).
 - `tests/test_site.js` — автотесты генератора, экранирования, маршрутов и валидатора.
 - `.github/workflows/deploy.yml` — автодеплой `dist/` на GitHub Pages при пуше в `main`.

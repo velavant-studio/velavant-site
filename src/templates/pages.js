@@ -506,12 +506,176 @@ function renderProjectPage(site, project, lang) {
     </div>`;
 }
 
+function renderLegalSections(sections) {
+  return sections
+    .map((sec) => {
+      const paragraphs = (sec.paragraphs || [])
+        .map((p) => `<p>${p}</p>`)
+        .join("\n              ");
+      const listHtml =
+        sec.items && sec.items.length
+          ? `<ul class="doc-list">
+                ${sec.items.map((item) => `<li>${item}</li>`).join("\n                ")}
+              </ul>`
+          : "";
+      return `<div class="doc-section">
+              <h3>${escapeHtml(sec.title)}</h3>
+              ${paragraphs}
+              ${listHtml}
+            </div>`;
+    })
+    .join("\n            ");
+}
+
 function renderPrivacyIndexPage(site, projects) {
+  const legal = site.legal || {};
+  const effectiveRu = legal.effectiveDateRu || "5 декабря 2026 г.";
+  const effectiveEn = legal.effectiveDateEn || "December 5, 2026";
+  const operatorRu = legal.operatorRu || `Независимая студия разработки ${site.brand} (${site.domain})`;
+  const operatorEn = legal.operatorEn || `${site.brand} Independent Studio (${site.domain})`;
+  const storesText = (legal.storesList || ["RuStore", "Huawei AppGallery", "Xiaomi GetApps", "Samsung Galaxy Store", "Google Play"]).join(", ");
+  const emailLink = `<a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>`;
+  const siteUrlText = `<code>${escapeHtml(site.baseUrl)}/privacy/</code>`;
+
+  const ruSections = [
+    {
+      title: "1. Общие положения и сведения об операторе",
+      paragraphs: [
+        `Настоящая Политика конфиденциальности регулирует порядок обработки и защиты информации пользователей официального сайта <strong>${escapeHtml(site.domain)}</strong> и программных продуктов (игр и приложений), издаваемых студией <strong>${escapeHtml(site.brand)}</strong>.`,
+        `<strong>Оператор / Разработчик:</strong> ${escapeHtml(operatorRu)}. Контактный адрес электронной почты: ${emailLink}.`,
+        `Политика подготовлена в соответствии с Федеральным законом РФ от 27.07.2006 № 152-ФЗ «О персональных данных», Общим регламентом по защите данных (GDPR) и требованиями магазинов приложений (${escapeHtml(storesText)}).`
+      ]
+    },
+    {
+      title: "2. Данные на сайте velavant.ru",
+      paragraphs: [
+        `Сайт <strong>${escapeHtml(site.domain)}</strong> представляет собой полностью статический информационный ресурс без личных кабинетов, форм регистрации, комментариев и платёжных шлюзов.`
+      ],
+      items: [
+        "Мы не устанавливаем файлы cookie (рекламные, аналитические или отслеживающие).",
+        "На сайте отсутствуют сторонние счётчики посещаемости, рекламные пиксели и трекеры поведения.",
+        "Сайт размещён на инфраструктуре GitHub Pages; хостинг-провайдер может временно обрабатывать стандартные технические журналы HTTP-запросов (IP-адрес, время обращения) исключительно для обеспечения доступности, маршрутизации и защиты от DDoS-атак."
+      ]
+    },
+    {
+      title: "3. Обращения в службу поддержки",
+      paragraphs: [
+        `Если вы добровольно пишете на адрес ${emailLink}, мы получаем только те сведения, которые вы сами включили в письмо (адрес отправителя, текст обращения, модель устройства или приложенные скриншоты).`,
+        "Эти сведения используются исключительно для ответа на ваш вопрос, диагностики ошибок в играх и исполнения юридических запросов. Мы не добавляем адреса в рассылки, не продаём и не передаём переписку третьим лицам."
+      ]
+    },
+    {
+      title: "4. Данные в играх и приложениях Velavant",
+      paragraphs: [
+        "Студия придерживается принципа минимизации данных и честного офлайн-приоритета: мы не встраиваем рекламные сети, поведенческую аналитику и скрытую телеметрию. Сохранения игр хранятся локально на устройстве пользователя.",
+        "Детальные сведения о разрешениях, локальном хранении и сетевых возможностях каждого отдельного проекта публикуются на его постоянной странице <code>/privacy/&lt;slug&gt;/</code> ниже."
+      ]
+    },
+    {
+      title: "5. Передача данных третьим лицам и магазины приложений",
+      paragraphs: [
+        "Velavant не продаёт, не сдаёт в аренду и не передаёт персональные данные пользователей коммерческим партнёрам, рекламным сетям или брокерам данных.",
+        `При загрузке и обновлении наших игр через официальные магазины приложений (${escapeHtml(storesText)}) техническая обработка данных аккаунта магазина, статистики загрузок и платёжных операций (при наличии) выполняется соответствующей площадкой согласно её собственной политике конфиденциальности.`
+      ]
+    },
+    {
+      title: "6. Защита данных детей",
+      paragraphs: [
+        "Наши веб-ресурсы и игры не предназначены для сбора персональных данных несовершеннолетних. Мы не осуществляем осознанный сбор персональных сведений детей в возрасте до 13/16 лет (в зависимости от юрисдикции). Если вам стало известно, что ребёнок направил нам письмо с персональными данными, напишите на " + emailLink + " — мы незамедлительно удалим переписку."
+      ]
+    },
+    {
+      title: "7. Права пользователей (152-ФЗ и GDPR)",
+      paragraphs: [
+        "В соответствии с 152-ФЗ и GDPR вы имеете право:"
+      ],
+      items: [
+        "получить подтверждение факта обработки ваших обращений и сведения о хранящихся данных;",
+        "потребовать уточнения, блокирования или полного удаления вашей переписки с поддержкой;",
+        "отозвать согласие на обработку данных, направленных в рамках обращения в поддержку."
+      ]
+    },
+    {
+      title: "8. Сроки хранения, изменения политики и контакты",
+      paragraphs: [
+        `Переписка с поддержкой хранится не дольше, чем необходимо для решения вопроса, и удаляется по вашему запросу. Срок ответа по обращениям: ${escapeHtml(legal.responseTimeRu || "1–3 рабочих дня")}.`,
+        `Актуальная редакция всегда доступна по постоянному адресу ${siteUrlText}. Дата вступления в силу текущей редакции: <strong>${escapeHtml(effectiveRu)}</strong>. По всем вопросам обращайтесь на ${emailLink}.`
+      ]
+    }
+  ];
+
+  const enSections = [
+    {
+      title: "1. Overview & Data Controller",
+      paragraphs: [
+        `This Privacy Policy explains how <strong>${escapeHtml(site.brand)}</strong> handles information on our official website <strong>${escapeHtml(site.domain)}</strong> and across software products (games and applications) published by the studio.`,
+        `<strong>Developer / Controller:</strong> ${escapeHtml(operatorEn)}. Official contact email: ${emailLink}.`,
+        `This policy is designed to comply with Russian Federal Law No. 152-FZ ("On Personal Data"), the EU General Data Protection Regulation (GDPR), and app store review guidelines (${escapeHtml(storesText)}).`
+      ]
+    },
+    {
+      title: "2. Website Data (velavant.ru)",
+      paragraphs: [
+        `<strong>${escapeHtml(site.domain)}</strong> is a purely static informational website with no user accounts, login forms, comment widgets, or payment processors.`
+      ],
+      items: [
+        "We do not set advertising, analytics, or tracking cookies.",
+        "The website contains zero third-party analytics scripts, ad pixels, or behavioral trackers.",
+        "The site is hosted on GitHub Pages; the hosting provider may temporarily process standard technical HTTP access logs (such as IP address and request timestamp) strictly for security, routing, and DDoS mitigation."
+      ]
+    },
+    {
+      title: "3. Support Correspondence",
+      paragraphs: [
+        `When you voluntarily email ${emailLink}, we receive only the information you choose to include (sender address, message body, device model, or attached screenshots).`,
+        "We use this information solely to respond to your inquiry, diagnose bugs, or fulfill legal requests. We never add your address to marketing lists, nor sell or share correspondence with third parties."
+      ]
+    },
+    {
+      title: "4. Games & Applications by Velavant",
+      paragraphs: [
+        "We follow strict data minimization and an offline-first approach: our titles do not integrate advertising SDKs, behavioral profiling, or hidden telemetry. Game saves are stored locally on your device.",
+        "Detailed per-title disclosures covering permissions, local storage, and optional network functionality are published at each project's permanent <code>/privacy/&lt;slug&gt;/</code> URL below."
+      ]
+    },
+    {
+      title: "5. Third Parties & App Stores",
+      paragraphs: [
+        "Velavant does not sell, rent, or trade user data to advertisers, data brokers, or third-party marketing platforms.",
+        `When you download or update our apps via distribution stores (${escapeHtml(storesText)}), each platform independently processes store account metadata and installation logs under its own privacy policy.`
+      ]
+    },
+    {
+      title: "6. Children's Privacy",
+      paragraphs: [
+        `Our website and games are not intended to collect personal data from children. We do not knowingly collect personal information from children under 13 (or 16 where applicable under GDPR). If a child has sent us personal details by email, please contact ${emailLink} for prompt deletion.`
+      ]
+    },
+    {
+      title: "7. Your Rights (GDPR & 152-FZ)",
+      paragraphs: [
+        "Under GDPR, 152-FZ, and applicable data protection laws, you have the right to:"
+      ],
+      items: [
+        "request confirmation of whether we hold any support correspondence related to you;",
+        "request correction, restriction, or permanent deletion of your support emails;",
+        "withdraw consent for processing data voluntarily submitted in a support inquiry."
+      ]
+    },
+    {
+      title: "8. Retention, Updates & Contact",
+      paragraphs: [
+        `Support messages are kept only as long as needed to resolve your request and deleted promptly upon request. Response time: ${escapeHtml(legal.responseTimeEn || "1–3 business days")}.`,
+        `The latest version is always published at ${siteUrlText}. Effective date: <strong>${escapeHtml(effectiveEn)}</strong>. Contact us anytime at ${emailLink}.`
+      ]
+    }
+  ];
+
   const projectLinksHtml = projects
     .map((p) => {
       const pathStr = `/privacy/${p.slug}/`;
       return `<a class="legal-link" href="${escapeHtml(pathStr)}">
-              <span>${escapeHtml(p.ru.title)} / ${escapeHtml(p.en.title)}</span>
+              <span>${escapeHtml(p.ru.title)} / ${escapeHtml(p.en.title)} (${escapeHtml(p.packageId || p.slug)})</span>
               <code>${escapeHtml(pathStr)}</code>
             </a>`;
     })
@@ -519,9 +683,32 @@ function renderPrivacyIndexPage(site, projects) {
 
   return `    <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">RU + EN · velavant.ru/privacy/</div>
+        <div class="eyebrow">RU + EN · 152-ФЗ / GDPR · velavant.ru/privacy/</div>
         <h1 class="page-title">Политика конфиденциальности · Privacy Policy</h1>
-        <p class="page-lead">Официальная двуязычная страница политики конфиденциальности студии Velavant для сайта velavant.ru и публикаций в магазинах приложений.</p>
+        <p class="page-lead">Официальная двуязычная политика конфиденциальности студии ${escapeHtml(site.brand)} для сайта ${escapeHtml(site.domain)} и магазинов приложений (${escapeHtml(storesText)}).</p>
+        <div class="legal-jump-bar">
+          <a class="btn btn-secondary btn-sm" href="#ru">Русская версия (RU)</a>
+          <a class="btn btn-secondary btn-sm" href="#en">English Version (EN)</a>
+          <a class="btn btn-ghost btn-sm" href="/terms/">Условия использования / Terms</a>
+        </div>
+        <div class="legal-summary-grid">
+          <div class="legal-meta-pill">
+            <span class="meta-label">Разработчик / Developer</span>
+            <span class="meta-value">${escapeHtml(site.brand)} (${escapeHtml(site.domain)})</span>
+          </div>
+          <div class="legal-meta-pill">
+            <span class="meta-label">Сбор данных / Data Collection</span>
+            <span class="meta-value">0 трекеров · 0 cookie · 0 рекламы</span>
+          </div>
+          <div class="legal-meta-pill">
+            <span class="meta-label">Редакция / Effective Date</span>
+            <span class="meta-value">${escapeHtml(effectiveRu)} · ${escapeHtml(effectiveEn)}</span>
+          </div>
+          <div class="legal-meta-pill">
+            <span class="meta-label">Контакт / Privacy Contact</span>
+            <span class="meta-value"><a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -529,17 +716,19 @@ function renderPrivacyIndexPage(site, projects) {
       <div class="container">
         <div class="bilingual-grid">
           <article class="doc-card" id="ru" lang="ru">
-            <h2>Русская версия (RU)</h2>
-            <p><strong>Оператор:</strong> независимая студия разработки Velavant (velavant.ru).</p>
-            <p>Сайт velavant.ru представляет собой статический информационный ресурс: мы не используем файлы cookie, стороннюю веб-аналитику, рекламные пиксели и не собираем персональные данные посетителей.</p>
-            <p>При обращении на адрес электронной почты <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a> ваши сообщения используются исключительно для ответа на запрос поддержки и не передаются третьим лицам.</p>
+            <div class="doc-card-head">
+              <h2>Политика конфиденциальности (RU)</h2>
+              <span class="doc-meta">Редакция от ${escapeHtml(effectiveRu)}</span>
+            </div>
+            ${renderLegalSections(ruSections)}
           </article>
 
           <article class="doc-card" id="en" lang="en">
-            <h2>English Version (EN)</h2>
-            <p><strong>Developer:</strong> Velavant Independent Studio (velavant.ru).</p>
-            <p>velavant.ru is a static informational website. We do not use cookies, third-party analytics, advertising SDKs, or behavioral trackers, and we do not collect personal data from visitors.</p>
-            <p>If you contact us at <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>, your message is used solely to reply to your support request and is never sold or shared with third parties.</p>
+            <div class="doc-card-head">
+              <h2>Privacy Policy (EN)</h2>
+              <span class="doc-meta">Effective ${escapeHtml(effectiveEn)}</span>
+            </div>
+            ${renderLegalSections(enSections)}
           </article>
         </div>
       </div>
@@ -548,9 +737,13 @@ function renderPrivacyIndexPage(site, projects) {
     <section class="section">
       <div class="container">
         <div class="legal-quick-box">
-          <div class="legal-quick-title">Политики проектов / Project Privacy Policies</div>
+          <div class="legal-quick-title">Индивидуальные политики проектов и документы / Project Policies &amp; Legal Docs</div>
           <div class="legal-links">
             ${projectLinksHtml}
+            <a class="legal-link" href="/terms/">
+              <span>Условия использования / Terms of Use (RU + EN)</span>
+              <code>/terms/</code>
+            </a>
           </div>
         </div>
       </div>
@@ -558,11 +751,215 @@ function renderPrivacyIndexPage(site, projects) {
 }
 
 function renderProjectPrivacyPage(site, project) {
+  const legal = site.legal || {};
+  const priv = project.privacy || {};
+  const effectiveRu = (priv.effectiveDateDisplay && priv.effectiveDateDisplay.ru) || legal.effectiveDateRu || "5 декабря 2026 г.";
+  const effectiveEn = (priv.effectiveDateDisplay && priv.effectiveDateDisplay.en) || legal.effectiveDateEn || "December 5, 2026";
+  const operatorRu = legal.operatorRu || `Независимая студия разработки ${site.brand} (${site.domain})`;
+  const operatorEn = legal.operatorEn || `${site.brand} Independent Studio (${site.domain})`;
+  const pkg = project.packageId || `ru.velavant.${project.slug}`;
+  const age = project.ageRating || "12+";
+  const platformsStr = (project.platforms || ["Android"]).join(", ");
+  const storesList = (priv.storesTargeted && priv.storesTargeted.length ? priv.storesTargeted : legal.storesList || ["RuStore", "Huawei AppGallery", "Xiaomi GetApps", "Samsung Galaxy Store", "Google Play"]).join(", ");
+  const emailLink = `<a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>`;
+  const canonicalUrl = `${site.baseUrl}/privacy/${project.slug}/`;
+
+  const permsRu = (priv.permissions && priv.permissions.ru) || [
+    `Запрашиваемых опасных разрешений: ${priv.permissionsCount || 0}.`
+  ];
+  const permsEn = (priv.permissions && priv.permissions.en) || [
+    `Sensitive permissions requested: ${priv.permissionsCount || 0}.`
+  ];
+  const storageRu =
+    (priv.storage && priv.storage.ru) ||
+    "Игровой прогресс и настройки хранятся локально в защищённом каталоге приложения на устройстве и удаляются при деинсталляции приложения.";
+  const storageEn =
+    (priv.storage && priv.storage.en) ||
+    "Game saves and settings are stored locally in the application's private device storage and are removed upon uninstallation.";
+  const netRu =
+    (priv.networkAndThirdParties && priv.networkAndThirdParties.ru) ||
+    "В приложение не встроены рекламные сети и трекеры. Магазины приложений обрабатывают данные установки по собственным политикам.";
+  const netEn =
+    (priv.networkAndThirdParties && priv.networkAndThirdParties.en) ||
+    "No ad networks or tracking SDKs are integrated. App stores independently handle installation metadata under their own privacy policies.";
+  const childrenRu =
+    (priv.children && priv.children.ru) ||
+    `Возрастной рейтинг: ${age}. Приложение не осуществляет сбор персональных данных детей и соответствует требованиям 152-ФЗ, COPPA и GDPR.`;
+  const childrenEn =
+    (priv.children && priv.children.en) ||
+    `Age rating: ${age}. The application does not knowingly collect personal data from children and complies with COPPA, GDPR, and 152-FZ.`;
+
+  const dataDeclarationRu = [
+    priv.collectsData === false
+      ? "Персональные данные (имя, телефон, почта, геолокация, контакты, рекламный ID): <strong>не собираются</strong>."
+      : "Обработка данных ограничена минимумом, необходимым для работы функций приложения.",
+    priv.hasAccounts === false
+      ? "Учётные записи и регистрация: <strong>не требуются</strong>."
+      : "Учётные записи: используются только при явном выборе пользователя.",
+    priv.hasAds === false
+      ? "Рекламные сети и рекламные идентификаторы (AAID/OAID/IDFA): <strong>отсутствуют</strong>."
+      : "Реклама: указывается в параметрах магазина.",
+    priv.hasIap === false
+      ? "Внутриигровые покупки и платежи: <strong>отсутствуют</strong>."
+      : "Внутриигровые покупки: обрабатываются исключительно платёжным шлюзом магазина приложений.",
+    priv.hasThirdPartySdk === false
+      ? "Сторонние аналитические и трекинговые SDK: <strong>отсутствуют (0 SDK)</strong>."
+      : "Сторонние SDK: только технические компоненты, указанные в данном документе."
+  ];
+
+  const dataDeclarationEn = [
+    priv.collectsData === false
+      ? "Personal data (name, phone, email, location, contacts, advertising ID): <strong>not collected</strong>."
+      : "Data handling is strictly limited to core functionality.",
+    priv.hasAccounts === false
+      ? "User accounts and sign-in: <strong>not required</strong>."
+      : "User accounts: optional and initiated only by the user.",
+    priv.hasAds === false
+      ? "Ad networks and advertising identifiers (AAID/OAID/IDFA): <strong>none</strong>."
+      : "Advertising: disclosed in store data safety declarations.",
+    priv.hasIap === false
+      ? "In-app purchases and billing: <strong>none</strong>."
+      : "In-app purchases: processed strictly by the respective app store billing system.",
+    priv.hasThirdPartySdk === false
+      ? "Third-party analytics or tracking SDKs: <strong>none (0 SDKs)</strong>."
+      : "Third-party SDKs: strictly technical components disclosed in this policy."
+  ];
+
+  const modeSummaryRu = priv.offlineOnly ? "100% офлайн · 0 разрешений" : "Локальные сейвы · 0 рекламы и трекеров";
+  const modeSummaryEn = priv.offlineOnly ? "100% Offline · 0 Permissions" : "Local Saves · 0 Ads or Trackers";
+
+  const ruSections = [
+    {
+      title: "1. Идентификация приложения и оператора",
+      paragraphs: [
+        `Настоящая Политика конфиденциальности относится к приложению <strong>«${escapeHtml(project.ru.fullTitle || project.ru.title)}»</strong> (идентификатор пакета: <code>${escapeHtml(pkg)}</code>, платформы: ${escapeHtml(platformsStr)}).`,
+        `<strong>Разработчик / Оператор:</strong> ${escapeHtml(operatorRu)}. Контакт для обращений: ${emailLink}.`,
+        `Документ подготовлен в соответствии с Федеральным законом РФ № 152-ФЗ «О персональных данных», регламентом GDPR и требованиями магазинов приложений: ${escapeHtml(storesList)}.`
+      ]
+    },
+    {
+      title: "2. Сбор и обработка данных",
+      paragraphs: [escapeHtml((priv.summary && priv.summary.ru) || "")],
+      items: dataDeclarationRu
+    },
+    {
+      title: "3. Разрешения устройства",
+      paragraphs: [
+        `Приложение придерживается принципа минимальных привилегий (запрашиваемых системных разрешений: <strong>${escapeHtml(priv.permissionsCount || 0)}</strong>):`
+      ],
+      items: permsRu.map((x) => escapeHtml(x))
+    },
+    {
+      title: "4. Локальное хранение и удаление данных",
+      paragraphs: [
+        escapeHtml(storageRu),
+        "Пользователь в любой момент может самостоятельно удалить все локальные сохранения через системные настройки устройства («Приложения» → выбрать игру → «Очистить данные» или «Удалить»)."
+      ]
+    },
+    {
+      title: "5. Сетевое взаимодействие, сторонние SDK и сторы",
+      paragraphs: [escapeHtml(netRu)]
+    },
+    {
+      title: "6. Конфиденциальность детей и возрастной рейтинг",
+      paragraphs: [escapeHtml(childrenRu)]
+    },
+    {
+      title: "7. Права пользователей (152-ФЗ / GDPR) и поддержка",
+      paragraphs: [
+        `Поскольку приложение не собирает и не хранит ваши персональные данные на серверах разработчика, мы не располагаем профилями игроков. Если вы направляли обращение на ${emailLink}, вы вправе в любой момент запросить сведения об этой переписке или её полное удаление (152-ФЗ / GDPR).`,
+        `Срок ответа разработчика: ${escapeHtml(legal.responseTimeRu || "1–3 рабочих дня")}.`
+      ]
+    },
+    {
+      title: "8. Вступление в силу и актуальная версия",
+      paragraphs: [
+        `Постоянный адрес данного документа: <code>${escapeHtml(canonicalUrl)}</code>. Дата редакции: <strong>${escapeHtml(effectiveRu)}</strong>.`,
+        `При добавлении новых функций, влияющих на обработку данных, обновлённая редакция публикуется на этой же странице до выхода соответствующей версии приложения. Общая политика студии доступна на <a href="/privacy/">/privacy/</a>.`
+      ]
+    }
+  ];
+
+  const enSections = [
+    {
+      title: "1. Application & Developer Identity",
+      paragraphs: [
+        `This Privacy Policy applies to the application <strong>"${escapeHtml(project.en.fullTitle || project.en.title)}"</strong> (Package ID: <code>${escapeHtml(pkg)}</code>, Platforms: ${escapeHtml(platformsStr)}).`,
+        `<strong>Developer / Controller:</strong> ${escapeHtml(operatorEn)}. Support & Privacy Contact: ${emailLink}.`,
+        `Prepared in compliance with Russian Federal Law No. 152-FZ, GDPR, and store privacy requirements for: ${escapeHtml(storesList)}.`
+      ]
+    },
+    {
+      title: "2. Data Collection & Processing Declaration",
+      paragraphs: [escapeHtml((priv.summary && priv.summary.en) || "")],
+      items: dataDeclarationEn
+    },
+    {
+      title: "3. Device Permissions",
+      paragraphs: [
+        `The application follows strict least-privilege principles (sensitive permissions requested: <strong>${escapeHtml(priv.permissionsCount || 0)}</strong>):`
+      ],
+      items: permsEn.map((x) => escapeHtml(x))
+    },
+    {
+      title: "4. Local Storage & Data Deletion",
+      paragraphs: [
+        escapeHtml(storageEn),
+        "You can erase all local game data at any time via your device's OS settings (Apps → select the game → Clear Data or Uninstall)."
+      ]
+    },
+    {
+      title: "5. Network Activity, Third-Party SDKs & App Stores",
+      paragraphs: [escapeHtml(netEn)]
+    },
+    {
+      title: "6. Children's Privacy & Age Rating",
+      paragraphs: [escapeHtml(childrenEn)]
+    },
+    {
+      title: "7. User Rights (GDPR / 152-FZ) & Contact",
+      paragraphs: [
+        `Because the application does not collect or store personal data on developer servers, we do not maintain player profiles. If you have contacted us at ${emailLink}, you may request access to or permanent deletion of your support correspondence at any time.`,
+        `Typical response time: ${escapeHtml(legal.responseTimeEn || "1–3 business days")}.`
+      ]
+    },
+    {
+      title: "8. Effective Date & Policy Updates",
+      paragraphs: [
+        `Permanent canonical URL: <code>${escapeHtml(canonicalUrl)}</code>. Effective date: <strong>${escapeHtml(effectiveEn)}</strong>.`,
+        `If future updates introduce any feature affecting data processing, this policy will be updated at this same URL prior to release. See also our studio-wide policy at <a href="/privacy/">/privacy/</a>.`
+      ]
+    }
+  ];
+
   return `    <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">RU + EN · /privacy/${escapeHtml(project.slug)}/</div>
+        <div class="eyebrow">RU + EN · 152-ФЗ / GDPR · /privacy/${escapeHtml(project.slug)}/</div>
         <h1 class="page-title">${escapeHtml(project.ru.title)} / ${escapeHtml(project.en.title)} — Privacy Policy</h1>
-        <p class="page-lead">Пакет / Package ID: <code>${escapeHtml(project.packageId || "—")}</code> · Разработчик / Developer: ${escapeHtml(site.brand)} · Контакт: <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></p>
+        <p class="page-lead">Официальная двуязычная политика конфиденциальности для магазинов приложений (${escapeHtml(storesList)}).</p>
+        <div class="legal-jump-bar">
+          <a class="btn btn-secondary btn-sm" href="#ru">Русская версия (RU)</a>
+          <a class="btn btn-secondary btn-sm" href="#en">English Version (EN)</a>
+          <a class="btn btn-ghost btn-sm" href="/privacy/">Общая политика / Studio Policy</a>
+        </div>
+        <div class="legal-summary-grid">
+          <div class="legal-meta-pill">
+            <span class="meta-label">Package ID</span>
+            <span class="meta-value"><code>${escapeHtml(pkg)}</code></span>
+          </div>
+          <div class="legal-meta-pill">
+            <span class="meta-label">Режим / Data Safety</span>
+            <span class="meta-value">${escapeHtml(modeSummaryRu)} · ${escapeHtml(modeSummaryEn)}</span>
+          </div>
+          <div class="legal-meta-pill">
+            <span class="meta-label">Возраст / Age · Редакция</span>
+            <span class="meta-value">${escapeHtml(age)} · ${escapeHtml(effectiveRu)}</span>
+          </div>
+          <div class="legal-meta-pill">
+            <span class="meta-label">Разработчик / Contact</span>
+            <span class="meta-value">${escapeHtml(site.brand)} · <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a></span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -570,17 +967,19 @@ function renderProjectPrivacyPage(site, project) {
       <div class="container">
         <div class="bilingual-grid">
           <article class="doc-card" id="ru" lang="ru">
-            <h2>Политика конфиденциальности (RU)</h2>
-            <p><strong>Приложение:</strong> ${escapeHtml(project.ru.fullTitle || project.ru.title)} (пакет <code>${escapeHtml(project.packageId || "—")}</code>).</p>
-            <p>${escapeHtml(project.privacy.summary.ru)}</p>
-            <p><strong>Контакты разработчика:</strong> <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a> (Velavant, ${escapeHtml(site.domain)}).</p>
+            <div class="doc-card-head">
+              <h2>Политика конфиденциальности (RU)</h2>
+              <span class="doc-meta">${escapeHtml(effectiveRu)}</span>
+            </div>
+            ${renderLegalSections(ruSections)}
           </article>
 
           <article class="doc-card" id="en" lang="en">
-            <h2>Privacy Policy (EN)</h2>
-            <p><strong>Application:</strong> ${escapeHtml(project.en.fullTitle || project.en.title)} (package <code>${escapeHtml(project.packageId || "—")}</code>).</p>
-            <p>${escapeHtml(project.privacy.summary.en)}</p>
-            <p><strong>Developer Contact:</strong> <a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a> (Velavant, ${escapeHtml(site.domain)}).</p>
+            <div class="doc-card-head">
+              <h2>Privacy Policy (EN)</h2>
+              <span class="doc-meta">${escapeHtml(effectiveEn)}</span>
+            </div>
+            ${renderLegalSections(enSections)}
           </article>
         </div>
 
@@ -588,6 +987,183 @@ function renderProjectPrivacyPage(site, project) {
           <a class="btn btn-secondary btn-sm" href="/projects/${escapeHtml(project.slug)}/">${escapeHtml(project.ru.title)} (RU)</a>
           <a class="btn btn-secondary btn-sm" href="/en/projects/${escapeHtml(project.slug)}/">${escapeHtml(project.en.title)} (EN)</a>
           <a class="btn btn-ghost btn-sm" href="/privacy/">Все политики / All Policies</a>
+          <a class="btn btn-ghost btn-sm" href="/terms/">Условия / Terms</a>
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderTermsPage(site, projects) {
+  const legal = site.legal || {};
+  const effectiveRu = legal.effectiveDateRu || "5 декабря 2026 г.";
+  const effectiveEn = legal.effectiveDateEn || "December 5, 2026";
+  const operatorRu = legal.operatorRu || `Независимая студия разработки ${site.brand}`;
+  const operatorEn = legal.operatorEn || `${site.brand} Independent Development Studio`;
+  const storesText = (legal.storesList || ["RuStore", "Huawei AppGallery", "Xiaomi GetApps", "Samsung Galaxy Store", "Google Play"]).join(", ");
+  const emailLink = `<a href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>`;
+
+  const ruSections = [
+    {
+      title: "1. Общие положения",
+      paragraphs: [
+        `Настоящие Условия использования регулируют доступ к сайту <strong>${escapeHtml(site.domain)}</strong> и использование игр и приложений, разработанных и публикуемых студией <strong>${escapeHtml(site.brand)}</strong> (${escapeHtml(operatorRu)}).`,
+        "Открывая сайт или устанавливая программные продукты Velavant, вы подтверждаете согласие с настоящими Условиями."
+      ]
+    },
+    {
+      title: "2. Лицензия и интеллектуальная собственность",
+      paragraphs: [
+        "Все исключительные права на программный код, игровую графику, тексты, озвучку, музыку, логотипы и товарные обозначения Velavant принадлежат студии Velavant (либо используются на законных основаниях).",
+        "Пользователю предоставляется ограниченная, неисключительная, отзывная и непередаваемая лицензия на установку и запуск игр исключительно для личного некоммерческого использования."
+      ],
+      items: [
+        "Разрешено публиковать обзоры, скриншоты и геймплейные видео (в том числе с монетизацией видеоплатформ) и использовать материалы из официального <a href=\"/press/\">пресс-кита</a> с указанием студии Velavant.",
+        "Запрещено копировать, декомпилировать, перепродавать или распространять дистрибутивы и ассеты игр под чужим именем без письменного согласия студии."
+      ]
+    },
+    {
+      title: "3. Допустимое использование",
+      paragraphs: [
+        "Вы обязуетесь не использовать сайт и приложения Velavant для противоправных действий, не распространять вредоносные модификации (взломанные или заражённые сборки) под брендом Velavant и не предпринимать попыток нарушить работу сетевых режимов или инфраструктуры."
+      ]
+    },
+    {
+      title: "4. Магазины приложений и обновления",
+      paragraphs: [
+        `Игры Velavant распространяются через официальные площадки (${escapeHtml(storesText)}). Условия загрузки, возврата средств (если применимо) и автоматических обновлений дополнительно регулируются правилами соответствующего магазина.`,
+        "Студия вправе выпускать обновления, исправления баланса и улучшения совместимости. Мы стремимся сохранять совместимость локальных сохранений при обновлениях."
+      ]
+    },
+    {
+      title: "5. Ограничение ответственности",
+      paragraphs: [
+        "Сайт и программные продукты предоставляются по принципу «как есть» («as is»). В максимальной степени, допускаемой применимым законодательством, Velavant не несёт ответственности за косвенные убытки, потерю данных вследствие неисправности устройства, его сброса или установки неофициальных сборок из сторонних источников."
+      ]
+    },
+    {
+      title: "6. Конфиденциальность",
+      paragraphs: [
+        "Вопросы обработки данных подробно описаны в <a href=\"/privacy/\">Политике конфиденциальности Velavant</a> и на индивидуальных страницах проектов <code>/privacy/&lt;slug&gt;/</code>."
+      ]
+    },
+    {
+      title: "7. Применимое право и контакты",
+      paragraphs: [
+        `К настоящим Условиям применяется законодательство Российской Федерации без ущерба для императивных норм защиты прав потребителей в вашей стране. Дата редакции: <strong>${escapeHtml(effectiveRu)}</strong>.`,
+        `По вопросам лицензирования, авторских прав и поддержки обращайтесь на ${emailLink}.`
+      ]
+    }
+  ];
+
+  const enSections = [
+    {
+      title: "1. Acceptance of Terms",
+      paragraphs: [
+        `These Terms of Use govern your access to <strong>${escapeHtml(site.domain)}</strong> and your use of games and software applications created and published by <strong>${escapeHtml(site.brand)}</strong> (${escapeHtml(operatorEn)}).`,
+        "By browsing this website or installing Velavant software, you agree to these Terms."
+      ]
+    },
+    {
+      title: "2. License & Intellectual Property",
+      paragraphs: [
+        "All rights, title, and interest in the source code, artwork, writing, voice acting, audio, logos, and branding of Velavant products belong to Velavant Studio (or its licensors).",
+        "We grant you a limited, non-exclusive, revocable, non-transferable license to install and play our games strictly for personal, non-commercial entertainment."
+      ],
+      items: [
+        "You are welcome to create reviews, screenshots, streams, and gameplay videos (including monetized creator content) and use official assets from our <a href=\"/en/press/\">Press Kit</a> with credit to Velavant.",
+        "You may not redistribute, resell, reverse-engineer, or repackage game builds or assets as your own without written permission."
+      ]
+    },
+    {
+      title: "3. Acceptable Use",
+      paragraphs: [
+        "You agree not to misuse our website or applications, not to distribute tampered or malware-infected builds under the Velavant name, and not to disrupt optional online features or hosting infrastructure."
+      ]
+    },
+    {
+      title: "4. App Stores & Updates",
+      paragraphs: [
+        `Official Velavant releases are distributed via authorized stores (${escapeHtml(storesText)}). Downloads, billing or refunds (where applicable), and automatic updates are also governed by each platform's own terms.`,
+        "We may release patches, balance updates, and compatibility improvements while aiming to preserve local save compatibility whenever possible."
+      ]
+    },
+    {
+      title: "5. Disclaimer & Limitation of Liability",
+      paragraphs: [
+        "The website and software are provided on an \"as is\" and \"as available\" basis. To the fullest extent permitted by applicable law, Velavant is not liable for indirect or incidental damages, loss of local saves caused by hardware failure, device resets, or unofficial builds downloaded from third-party sites."
+      ]
+    },
+    {
+      title: "6. Privacy",
+      paragraphs: [
+        "Our zero-tracker commitment and per-app disclosures are detailed in the <a href=\"/privacy/\">Velavant Privacy Policy</a> and individual <code>/privacy/&lt;slug&gt;/</code> pages."
+      ]
+    },
+    {
+      title: "7. Governing Law & Contact",
+      paragraphs: [
+        `These Terms are governed by the laws of the Russian Federation, without limiting mandatory consumer protection rights applicable in your jurisdiction. Effective date: <strong>${escapeHtml(effectiveEn)}</strong>.`,
+        `For licensing, copyright, or support inquiries, contact ${emailLink}.`
+      ]
+    }
+  ];
+
+  const projectLinksHtml = projects
+    .map((p) => {
+      const pathStr = `/privacy/${p.slug}/`;
+      return `<a class="legal-link" href="${escapeHtml(pathStr)}">
+              <span>${escapeHtml(p.ru.title)} / ${escapeHtml(p.en.title)} — Privacy Policy</span>
+              <code>${escapeHtml(pathStr)}</code>
+            </a>`;
+    })
+    .join("\n");
+
+  return `    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">RU + EN · velavant.ru/terms/</div>
+        <h1 class="page-title">Условия использования · Terms of Use</h1>
+        <p class="page-lead">Правила использования сайта ${escapeHtml(site.domain)}, игр студии ${escapeHtml(site.brand)} и официальных материалов пресс-кита.</p>
+        <div class="legal-jump-bar">
+          <a class="btn btn-secondary btn-sm" href="#ru">Русская версия (RU)</a>
+          <a class="btn btn-secondary btn-sm" href="#en">English Version (EN)</a>
+          <a class="btn btn-ghost btn-sm" href="/privacy/">Политика конфиденциальности / Privacy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="bilingual-grid">
+          <article class="doc-card" id="ru" lang="ru">
+            <div class="doc-card-head">
+              <h2>Условия использования (RU)</h2>
+              <span class="doc-meta">Редакция от ${escapeHtml(effectiveRu)}</span>
+            </div>
+            ${renderLegalSections(ruSections)}
+          </article>
+
+          <article class="doc-card" id="en" lang="en">
+            <div class="doc-card-head">
+              <h2>Terms of Use (EN)</h2>
+              <span class="doc-meta">Effective ${escapeHtml(effectiveEn)}</span>
+            </div>
+            ${renderLegalSections(enSections)}
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="legal-quick-box">
+          <div class="legal-quick-title">Связанные юридические документы / Related Legal Documents</div>
+          <div class="legal-links">
+            <a class="legal-link" href="/privacy/">
+              <span>Общая политика конфиденциальности / Studio Privacy Policy</span>
+              <code>/privacy/</code>
+            </a>
+            ${projectLinksHtml}
+          </div>
         </div>
       </div>
     </section>`;
@@ -595,7 +1171,10 @@ function renderProjectPrivacyPage(site, project) {
 
 function renderSupportPage(site, projects, lang) {
   const t = site.i18n[lang];
-  const isRu = lang === "ru";
+  const sp = t.supportPage;
+  const telegramUrl = sanitizeUrl(site.telegramUrl);
+  const bugMailto = `mailto:${site.email}?subject=${encodeURIComponent(sp.bugTemplateSubject)}`;
+
   const projectLinksHtml = projects
     .map((p) => {
       const pathStr = `/privacy/${p.slug}/`;
@@ -604,6 +1183,30 @@ function renderSupportPage(site, projects, lang) {
               <code>${escapeHtml(pathStr)}</code>
             </a>`;
     })
+    .join("\n");
+
+  const bugStepsHtml = sp.bugSteps
+    .map(
+      (item) => `<article class="step-card">
+            <span class="step-num">${escapeHtml(item.step)}</span>
+            <h3 class="feature-title">${escapeHtml(item.title)}</h3>
+            <p class="feature-text">${escapeHtml(item.text)}</p>
+          </article>`
+    )
+    .join("\n");
+
+  const faqHtml = sp.faqItems
+    .map(
+      (item, idx) => `<details class="faq-item"${idx === 0 ? " open" : ""}>
+            <summary class="faq-question">
+              <span>${escapeHtml(item.q)}</span>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>${escapeHtml(item.a)}</p>
+            </div>
+          </details>`
+    )
     .join("\n");
 
   return `    <section class="page-hero">
@@ -618,28 +1221,67 @@ function renderSupportPage(site, projects, lang) {
       <div class="container">
         <div class="contact-strip">
           <div>
-            <h2 class="contact-title">${escapeHtml(isRu ? "Прямая почта поддержки" : "Direct Support Email")}</h2>
-            <p class="contact-sub">${escapeHtml(
-              isRu
-                ? "Укажите название игры, устройство и описание ситуации — так мы поможем быстрее."
-                : "Include the game title, device model, and issue details so we can help faster."
-            )}</p>
+            <h2 class="contact-title">${escapeHtml(sp.directTitle)}</h2>
+            <p class="contact-sub">${escapeHtml(sp.directSub)}</p>
             <div class="email-pill-group">
               <a class="email-box" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>
               <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
+              <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}">${escapeHtml(t.buttons.writeEmail)}</a>
+              ${telegramUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(telegramUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.buttons.telegram)}</a>` : ""}
             </div>
           </div>
 
           <div class="legal-quick-box">
-            <div class="legal-quick-title">${escapeHtml(t.sections.legalTitle)}</div>
+            <div class="legal-quick-title">${escapeHtml(sp.moderationTitle)}</div>
+            <p class="moderation-note">${escapeHtml(sp.moderationText)}</p>
             <div class="legal-links">
               <a class="legal-link" href="/privacy/">
                 <span>${escapeHtml(t.sections.legalStudio)}</span>
                 <code>/privacy/</code>
               </a>
               ${projectLinksHtml}
+              <a class="legal-link" href="/terms/">
+                <span>${escapeHtml(t.buttons.termsLink)}</span>
+                <code>/terms/</code>
+              </a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bug-report">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">${escapeHtml(sp.bugEyebrow)}</div>
+            <h2 class="section-title">${escapeHtml(sp.bugTitle)}</h2>
+          </div>
+          <div class="section-note">${escapeHtml(sp.bugNote)}</div>
+        </div>
+
+        <div class="steps-grid">
+          ${bugStepsHtml}
+        </div>
+
+        <div class="store-actions" style="margin-top:22px;margin-bottom:0">
+          <a class="btn btn-primary btn-sm" href="${escapeHtml(bugMailto)}">${escapeHtml(sp.bugTemplateCta)}</a>
+          <a class="btn btn-ghost btn-sm" href="${escapeHtml(prefixPath(lang, "/press/"))}">${escapeHtml(t.buttons.pressKit)}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">${escapeHtml(sp.faqEyebrow)}</div>
+            <h2 class="section-title">${escapeHtml(sp.faqTitle)}</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          ${faqHtml}
         </div>
       </div>
     </section>`;
@@ -647,6 +1289,7 @@ function renderSupportPage(site, projects, lang) {
 
 function renderPressPage(site, projects, lang) {
   const t = site.i18n[lang];
+  const pr = t.pressPage;
   const isRu = lang === "ru";
   const logos = [
     { label: "Logo 1024×1024", src: site.brandAssets.logo1024 },
@@ -655,49 +1298,152 @@ function renderPressPage(site, projects, lang) {
     { label: "Mark 512×512", src: site.brandAssets.mark }
   ];
 
+  const factsHtml = pr.facts
+    .map(
+      (f) => `<div class="fact-row">
+            <span class="spec-label">${escapeHtml(f.label)}</span>
+            <span class="spec-value">${escapeHtml(f.value)}</span>
+          </div>`
+    )
+    .join("\n");
+
   const logoCards = logos
     .map(
       (item) => `<a class="kit-tile" href="${escapeHtml(sanitizeUrl(item.src))}" download>
           <img src="${escapeHtml(sanitizeUrl(item.src))}" alt="${escapeHtml(`${site.brand} ${item.label}`)}" loading="lazy">
           <div class="kit-tile-meta">
             <span>${escapeHtml(item.label)}</span>
-            <span>PNG</span>
+            <span>${escapeHtml(t.buttons.downloadPng)}</span>
           </div>
         </a>`
     )
     .join("\n");
 
-  const projectSummaries = projects
-    .map(
-      (p) => `<article class="feature-card">
-          <h3 class="feature-title">${escapeHtml(p[lang].fullTitle || p[lang].title)}</h3>
-          <p class="feature-text">${escapeHtml(p[lang].shortDesc)}</p>
-          <div class="store-actions" style="margin-top:16px;margin-bottom:0">
-            <a class="btn btn-secondary btn-sm" href="${escapeHtml(prefixPath(lang, `/projects/${p.slug}/`))}">${escapeHtml(t.buttons.projectPage)}</a>
-          </div>
-        </article>`
-    )
+  const swatchesHtml = (site.brandPalette || [])
+    .map((sw) => {
+      const role = isRu ? sw.roleRu : sw.roleEn;
+      return `<button type="button" class="swatch-card" data-copy-text="${escapeHtml(sw.hex)}" data-copied-text="${escapeHtml(`${pr.hexCopied}: ${sw.hex}`)}">
+            <span class="swatch-color" style="background:${escapeHtml(sw.hex)}" aria-hidden="true"></span>
+            <span class="swatch-meta">
+              <strong>${escapeHtml(sw.name)}</strong>
+              <code>${escapeHtml(sw.hex)}</code>
+              <span class="swatch-role">${escapeHtml(role)}</span>
+            </span>
+          </button>`;
+    })
     .join("\n");
+
+  let lightboxCounter = 0;
+  const allShots = [];
+  const projectBlocksHtml = projects
+    .map((p) => {
+      const loc = p[lang];
+      const shots = (p.assets.screenshots || []).slice(0, 4);
+      const isPortrait = shots.length > 0 && shots[0].aspect === "portrait";
+      const shotsHtml = shots
+        .map((shot) => {
+          const idx = lightboxCounter++;
+          const safeSrc = sanitizeUrl(shot.src);
+          const alt = (shot.alt && (shot.alt[lang] || shot.alt.ru)) || loc.title;
+          const caption = (shot.caption && (shot.caption[lang] || shot.caption.ru)) || alt;
+          allShots.push({ src: safeSrc, alt, caption });
+          return `<button type="button" class="gallery-card" data-lightbox-index="${idx}" data-src="${escapeHtml(safeSrc)}" data-alt="${escapeHtml(alt)}" data-caption="${escapeHtml(`${loc.title} — ${caption}`)}" aria-label="${escapeHtml(`${t.buttons.openFull}: ${caption}`)}">
+                  <div class="gallery-thumb">
+                    <img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(alt)}" loading="lazy">
+                  </div>
+                  <span class="gallery-caption">${escapeHtml(caption)}</span>
+                </button>`;
+        })
+        .join("\n");
+
+      return `<article class="press-project-card">
+            <div class="press-project-head">
+              <div>
+                <div class="status-pill${p.status === "released" ? " status-released" : " status-indev"}">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  ${escapeHtml(loc.statusLabel)}
+                </div>
+                <h3 class="press-project-title">${escapeHtml(loc.fullTitle || loc.title)}</h3>
+                <p class="game-genre">${escapeHtml(loc.genre)} · <code>${escapeHtml(p.packageId || p.slug)}</code></p>
+              </div>
+              <div class="store-actions" style="margin-bottom:0">
+                <a class="btn btn-secondary btn-sm" href="${escapeHtml(prefixPath(lang, `/projects/${p.slug}/`))}">${escapeHtml(t.buttons.projectPage)}</a>
+                <a class="btn btn-ghost btn-sm" href="/privacy/${escapeHtml(p.slug)}/">${escapeHtml(t.buttons.privacyShort)}</a>
+              </div>
+            </div>
+            <p class="game-desc" style="max-width:none">${escapeHtml(loc.shortDesc)}</p>
+            <div class="press-shots-grid ${isPortrait ? "press-shots-portrait" : "press-shots-landscape"}">
+              ${shotsHtml}
+            </div>
+          </article>`;
+    })
+    .join("\n");
+
+  const firstShot = allShots[0] || { src: sanitizeUrl(site.brandAssets.logo1024), alt: site.brand };
 
   return `    <section class="page-hero">
       <div class="container">
         <div class="eyebrow">${escapeHtml(t.nav.press)} · ${escapeHtml(site.brand)}</div>
         <h1 class="page-title">${escapeHtml(isRu ? "Пресс-кит Velavant" : "Velavant Press Kit")}</h1>
-        <p class="page-lead">${escapeHtml(
-          isRu
-            ? "Официальные логотипы студии в финальной палитре Deep Indigo & Cold Steel, описания проектов и прямой контакт для СМИ и обзоров."
-            : "Official Velavant studio logos in Deep Indigo & Cold Steel palette, project summaries, and direct press contact."
-        )}</p>
+        <p class="page-lead">${escapeHtml(pr.lead)}</p>
+        <div class="legal-jump-bar">
+          <a class="btn btn-primary btn-sm" href="mailto:${escapeHtml(site.email)}?subject=${encodeURIComponent("Press / Media Inquiry — Velavant")}">${escapeHtml(site.email)}</a>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
+          <a class="btn btn-ghost btn-sm" href="#logos">${escapeHtml(pr.logosTitle)}</a>
+          <a class="btn btn-ghost btn-sm" href="#media">${escapeHtml(pr.mediaTitle)}</a>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="facts">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">Brand Assets</div>
-            <h2 class="section-title">${escapeHtml(isRu ? "Логотипы студии" : "Studio Logos")}</h2>
+            <div class="section-eyebrow">${escapeHtml(pr.factsEyebrow)}</div>
+            <h2 class="section-title">${escapeHtml(pr.factsTitle)}</h2>
           </div>
+        </div>
+        <div class="facts-grid">
+          ${factsHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boilerplate">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">${escapeHtml(pr.boilerplateEyebrow)}</div>
+            <h2 class="section-title">${escapeHtml(pr.boilerplateTitle)}</h2>
+          </div>
+        </div>
+        <div class="boilerplate-grid">
+          <article class="doc-card boilerplate-card">
+            <h3>${escapeHtml(pr.shortTitle)}</h3>
+            <p>${escapeHtml(pr.shortText)}</p>
+            <div class="boilerplate-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="${escapeHtml(pr.shortText)}" data-copied-text="${escapeHtml(t.buttons.copiedText)}">${escapeHtml(t.buttons.copyText)}</button>
+            </div>
+          </article>
+          <article class="doc-card boilerplate-card">
+            <h3>${escapeHtml(pr.longTitle)}</h3>
+            <p>${escapeHtml(pr.longText)}</p>
+            <div class="boilerplate-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="${escapeHtml(pr.longText)}" data-copied-text="${escapeHtml(t.buttons.copiedText)}">${escapeHtml(t.buttons.copyText)}</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="logos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">${escapeHtml(pr.logosEyebrow)}</div>
+            <h2 class="section-title">${escapeHtml(pr.logosTitle)}</h2>
+          </div>
+          <div class="section-note">${escapeHtml(pr.logosNote)}</div>
         </div>
         <div class="brand-kit-grid">
           ${logoCards}
@@ -705,19 +1451,82 @@ function renderPressPage(site, projects, lang) {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="palette">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">${escapeHtml(t.nav.games)}</div>
-            <h2 class="section-title">${escapeHtml(isRu ? "Проекты студии" : "Studio Projects")}</h2>
+            <div class="section-eyebrow">${escapeHtml(pr.paletteEyebrow)}</div>
+            <h2 class="section-title">${escapeHtml(pr.paletteTitle)}</h2>
           </div>
+          <div class="section-note">${escapeHtml(pr.paletteNote)}</div>
         </div>
-        <div class="features-grid">
-          ${projectSummaries}
+        <div class="palette-grid">
+          ${swatchesHtml}
         </div>
       </div>
-    </section>`;
+    </section>
+
+    <section class="section" id="media">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">${escapeHtml(pr.mediaEyebrow)}</div>
+            <h2 class="section-title">${escapeHtml(pr.mediaTitle)}</h2>
+          </div>
+          <div class="section-note">${escapeHtml(pr.mediaNote)}</div>
+        </div>
+        <div class="press-projects-stack">
+          ${projectBlocksHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-strip">
+          <div>
+            <h2 class="contact-title">${escapeHtml(pr.pressContactTitle)}</h2>
+            <p class="contact-sub">${escapeHtml(pr.pressContactText)}</p>
+          </div>
+          <div class="email-pill-group">
+            <a class="email-box" href="mailto:${escapeHtml(site.email)}">${escapeHtml(site.email)}</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-email="${escapeHtml(site.email)}" data-copied-text="${escapeHtml(t.footer.copiedToast)}">${escapeHtml(t.buttons.copyEmail)}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="${escapeHtml(pr.mediaTitle)}">
+      <div class="lightbox-inner">
+        <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="${escapeHtml(t.aria.lightboxClose)}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="${escapeHtml(t.aria.lightboxPrev)}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <img id="lightboxImg" src="${escapeHtml(firstShot.src)}" alt="${escapeHtml(firstShot.alt)}">
+
+          <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="${escapeHtml(t.aria.lightboxNext)}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-bar">
+          <span id="lightboxCaption"></span>
+          <span class="lightbox-counter" id="lightboxCounter"></span>
+        </div>
+      </div>
+    </div>`;
 }
 
 function renderNotFoundPage(site) {
@@ -743,6 +1552,7 @@ module.exports = {
   renderProjectPage,
   renderPrivacyIndexPage,
   renderProjectPrivacyPage,
+  renderTermsPage,
   renderSupportPage,
   renderPressPage,
   renderNotFoundPage

@@ -128,6 +128,69 @@ async function runTests() {
     }
   });
 
+  test("validateDist catches missing EN section and placeholder text on legal pages", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-legal-neg-test-"));
+    try {
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
+      const termsFile = path.join(tmpDir, "terms", "index.html");
+      const original = fs.readFileSync(termsFile, "utf8");
+      fs.writeFileSync(
+        termsFile,
+        original.replace(/lang="en"/gi, 'lang="xx"').replace("</body>", "<p>Lorem ipsum TODO: fill</p></body>"),
+        "utf8"
+      );
+
+      const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDir });
+      assert.equal(report.ok, false);
+      assert.ok(report.errors.some((e) => e.includes("both RU and EN")));
+      assert.ok(report.errors.some((e) => e.includes("Placeholder text")));
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  test("data-driven privacy template auto-generates valid RU+EN policy for new projects", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-newproj-test-"));
+    try {
+      const site = readJsonFile(path.join(ROOT_DIR, "data", "site.json"));
+      const projects = readJsonFile(path.join(ROOT_DIR, "data", "projects.json"));
+      const extended = JSON.parse(JSON.stringify(projects));
+      const base = JSON.parse(JSON.stringify(projects[0]));
+      base.slug = "iron-horizon";
+      base.order = 3;
+      base.packageId = "ru.velavant.ironhorizon";
+      base.ru.title = "Железный горизонт";
+      base.ru.fullTitle = "Железный горизонт";
+      base.en.title = "Iron Horizon";
+      base.en.fullTitle = "Iron Horizon";
+      base.privacy = {
+        collectsData: false,
+        offlineOnly: true,
+        hasAccounts: false,
+        hasAds: false,
+        hasIap: false,
+        hasThirdPartySdk: false,
+        permissionsCount: 0,
+        summary: {
+          ru: "Тестовая автономная игра без сбора данных.",
+          en: "Test offline title with zero data collection."
+        }
+      };
+      extended.push(base);
+
+      buildSite({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: extended });
+      const privHtml = fs.readFileSync(path.join(tmpDir, "privacy", "iron-horizon", "index.html"), "utf8");
+      assert.ok(privHtml.includes("ru.velavant.ironhorizon"));
+      assert.ok(privHtml.includes('lang="ru"') && privHtml.includes('lang="en"'));
+      assert.ok(privHtml.includes("152-ФЗ") && privHtml.includes("GDPR"));
+
+      const report = validateDist({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: extended });
+      assert.equal(report.ok, true, `Auto-generated project validation failed: ${report.errors.join("; ")}`);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
   test("serve.js serves built routes, 404 page, and blocks path traversal", async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-srv-test-"));
     const server = createStaticServer(tmpDir);
@@ -152,6 +215,19 @@ async function runTests() {
       const priv = await httpGet(port, "/privacy/porubezhye/");
       assert.equal(priv.status, 200);
       assert.ok(priv.body.includes('lang="ru"') && priv.body.includes('lang="en"'));
+      assert.ok(priv.body.includes("ru.porubezhye.game") && priv.body.includes("152-ФЗ"));
+
+      const terms = await httpGet(port, "/terms/");
+      assert.equal(terms.status, 200);
+      assert.ok(terms.body.includes('lang="ru"') && terms.body.includes('lang="en"'));
+
+      const support = await httpGet(port, "/support/");
+      assert.equal(support.status, 200);
+      assert.ok(support.body.includes("faq-item") && support.body.includes("support@velavant.ru"));
+
+      const press = await httpGet(port, "/press/");
+      assert.equal(press.status, 200);
+      assert.ok(press.body.includes("velavant_logo_1024.png") && press.body.includes("Deep Indigo"));
 
       const missing = await httpGet(port, "/no-such-route/");
       assert.equal(missing.status, 404);
