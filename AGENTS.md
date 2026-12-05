@@ -1,0 +1,29 @@
+# AGENTS.md
+
+Официальный сайт студии разработки **Velavant** (`https://velavant.ru`): витрина игр и проектов, лендинги релизов, пресс-кит, поддержка и двуязычные политики конфиденциальности (RU + EN) для всех сторов.
+Owner: Vladislav Kravtsov. Reply in Russian, address owner in male gender.
+Stack: Node.js (zero-dependency static site generator) + чистый HTML5/CSS3/Vanilla JS, деплой на GitHub Pages (`CNAME: velavant.ru`, автоматический HTTPS).
+
+## Commands
+- Build: `node scripts/build.js`
+- Lint / Validate: `node scripts/validate.js` (проверка ссылок, i18n RU/EN, `CNAME`, метатегов SEO/OG, структуры `data/*.json`, обязательных `privacy`-страниц)
+- Test: `node tests/test_site.js`
+- Run PC (локальный предпросмотр): `node scripts/serve.js` (поднимает `dist/` на `http://127.0.0.1:4173`)
+- Перед сдачей любой пользовательской задачи прогонять `Build + Lint/Validate + Test` + живой запуск `scripts/serve.js` и визуальную проверку скриншотов (desktop `1440×900` + mobile `390×844`) через `read_file` без ошибок консоли.
+
+## Hard rules
+- Visual & product fidelity: строго следовать `docs/VISION.md` и палитре бренда **Velavant** (`K:\DEV\brand\velavant\`: глубокий чёрный графит + лунная платина + фиолетово-пурпурный неон; **без жёлто-голубых сочетаний**). Никаких серых «шаблонных» заглушек и lorem ipsum (любые временные заглушки фиксировать в `Placeholder Debt` в `docs/PROJECT_STATE.md`).
+- Изоляция брендов: проект **«Бальзак ПЛЮС» (`balzak_plus_mvp`)** на сайт `velavant.ru` **НЕ включать** ни в каком виде (идёт строго отдельно от бренда Velavant).
+- Безопасность статики: экранировать все поля из `data/*.json` при рендере HTML (`escapeHtml`), разрешать только безопасные схемы URL (`https://`, `mailto:`, относительные пути), никаких сторонних трекеров, счётчиков и рекламных скриптов (честный ноль сбора данных в соответствии с Privacy Policy).
+- Secrets: никогда не хранить в файлах, логах или коммитах. Dependencies: без тяжёлых фреймворков и новых npm-зависимостей без явного согласия владельца.
+
+## Critical paths
+- `scripts/build.js` (HTML-генератор, экранирование, генерация `CNAME`, `sitemap.xml`, `robots.txt` и всех RU/EN маршрутов)
+- `data/site.json` и `data/projects.json` (единый источник правды по проектам, ссылкам на сторы и контактам)
+- Страницы `/privacy/` и `/privacy/<slug>/` (RU + EN юридические документы под требования AppGallery, GetApps, Samsung Galaxy Store, RuStore, Google Play и 152-ФЗ — битые URL или пустой текст блокируют модерацию сборок)
+- `.github/workflows/deploy.yml` и `CNAME` (`velavant.ru`, сохранение кастомного домена при каждом деплое)
+
+## Orchestration & Session protocol
+- Global rules and executor routing: `~/.gemini/config/rules/global.md` and `K:\DEV\ai-setup\docs\executors_ref.md`.
+- Session start: read `docs/MAP.md` (`EndLine: 100`) and top of `docs/PROJECT_STATE.md` (`StartLine: 1, EndLine: 70`); read `docs/VISION.md` при изменении визуала/UX/структуры или при первом открытии.
+- Session end: verify build + tests + live preview, update `docs/PROJECT_STATE.md` (and `docs/MAP.md` if structure changed), commit completed task files (no `git push`, Russian message `Модуль: описание`, no AI mentions).
