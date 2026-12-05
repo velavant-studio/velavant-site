@@ -233,7 +233,7 @@
         },
         {
           "title": "24 Animated 2.5D Units",
-          "text": "12 Druzhina warriors (6 base units and 6 upgrades) and 12 creatures of Nav, Forest, and Water with hand-drawn combat effects."
+          "text": "12 Druzhina warriors (6 base units and 6 upgrades) and 12 creatures of Nav, Forest, and Water with expressive combat poses and visual effects."
         },
         {
           "title": "Skill Wheel & 11 Schools",
@@ -257,7 +257,7 @@
         { "label": "Memory & Storage", "value": "2 GB RAM · ~220 MB free space" },
         { "label": "Connection", "value": "Not required (100% offline)" },
         { "label": "Android Permissions", "value": "0 permissions requested" },
-        { "label": "In-game Language", "value": "Russian (UI & voice acting)" }
+        { "label": "In-game Language", "value": "Russian (UI & voiceover)" }
       ]
     }
   },
@@ -293,7 +293,7 @@
           "aspect": "portrait",
           "alt": {
             "ru": "Crimson Dossier — иллюстрированный пролог Дела № 1 с озвучкой сыщика",
-            "en": "Crimson Dossier — illustrated Case #1 prologue with voice acting"
+            "en": "Crimson Dossier — illustrated Case #1 prologue with voiceover"
           },
           "caption": {
             "ru": "Иллюстрированные прологи и 77 озвученных реплик",
@@ -489,7 +489,7 @@
         },
         {
           "title": "77 Voiced Lines & 13 Noir Tracks",
-          "text": "All 27 suspects across 9 cases and the detective feature distinct Russian voice acting across confrontations and prologues."
+          "text": "All 27 suspects across 9 cases and the detective feature distinct Russian voiceover across confrontations and prologues."
         },
         {
           "title": "20 Tactile Investigation Mini-Games",
