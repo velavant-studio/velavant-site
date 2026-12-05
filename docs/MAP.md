@@ -10,6 +10,7 @@
 - `scripts/build.js` — генератор статики из `data/` + `src/` + `assets/` в `dist/` (17 маршрутов, включая `/terms/` и `/privacy/crimson-dossier/`, + `404.html`, `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`).
 - `scripts/validate.js` — валидатор собранного `dist/` (внутренние ссылки, обязательные файлы, HTML-экранирование, RU+EN политики и `/terms/` под 152-ФЗ/GDPR, отсутствие заглушек и упоминаний `balzak`).
 - `scripts/serve.js` — локальный HTTP-сервер статики `dist/` (`http://127.0.0.1:4173`).
+- `scripts/publish_apk.ps1` — автоматическая загрузка/обновление `Porubezhye.apk` и `CrimsonDossier.apk` в GitHub Releases (`builds`, `--clobber`) через `gh` CLI.
 - `tests/test_site.js` — автотесты генератора, экранирования, маршрутов и валидатора.
 - `.github/workflows/deploy.yml` — автодеплой `dist/` на GitHub Pages при пуше в `main`.
 - `dev/` — эталонный визуальный макет/якорь этапа 1 (`anchor.html` / `anchor_desktop.png` / `anchor_mobile.png`).
