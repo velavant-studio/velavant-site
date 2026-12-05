@@ -597,7 +597,7 @@ function renderPrivacyIndexPage(site, projects) {
     {
       title: "4. Данные в играх и приложениях Velavant",
       paragraphs: [
-        "Студия придерживается принципа минимизации данных и честного офлайн-приоритета: мы не встраиваем рекламные сети, поведенческую аналитику и скрытую телеметрию. Сохранения игр хранятся локально на устройстве пользователя.",
+        "Студия придерживается принципа минимизации данных: сохранения игр хранятся локально на устройстве пользователя, а перечень разрешений и наличие или отсутствие рекламных и технических SDK для каждого конкретного проекта открыто указывается в его индивидуальной Политике конфиденциальности на странице /privacy/&lt;slug&gt;/.",
         "Детальные сведения о разрешениях, локальном хранении и сетевых возможностях каждого отдельного проекта публикуются на его постоянной странице <code>/privacy/&lt;slug&gt;/</code> ниже."
       ]
     },
@@ -664,7 +664,7 @@ function renderPrivacyIndexPage(site, projects) {
     {
       title: "4. Games & Applications by Velavant",
       paragraphs: [
-        "We follow strict data minimization and an offline-first approach: our titles do not integrate advertising SDKs, behavioral profiling, or hidden telemetry. Game saves are stored locally on your device.",
+        "We follow strict data minimization: game saves are stored locally on your device, and the exact permissions as well as the presence or absence of advertising or technical SDKs for each title are transparently disclosed in its dedicated Privacy Policy at /privacy/&lt;slug&gt;/.",
         "Detailed per-title disclosures covering permissions, local storage, and optional network functionality are published at each project's permanent <code>/privacy/&lt;slug&gt;/</code> URL below."
       ]
     },
@@ -728,7 +728,7 @@ function renderPrivacyIndexPage(site, projects) {
           </div>
           <div class="legal-meta-pill">
             <span class="meta-label">Сбор данных / Data Collection</span>
-            <span class="meta-value">0 трекеров · 0 cookie · 0 рекламы</span>
+            <span class="meta-value">0 трекеров · 0 cookie · сайт без рекламы</span>
           </div>
           <div class="legal-meta-pill">
             <span class="meta-label">Редакция / Effective Date</span>
@@ -855,8 +855,8 @@ function renderProjectPrivacyPage(site, project) {
       : "Third-party SDKs: strictly technical components disclosed in this policy."
   ];
 
-  const modeSummaryRu = priv.offlineOnly ? "100% офлайн · 0 разрешений" : "Локальные сейвы · 0 рекламы и трекеров";
-  const modeSummaryEn = priv.offlineOnly ? "100% Offline · 0 Permissions" : "Local Saves · 0 Ads or Trackers";
+  const modeSummaryRu = priv.offlineOnly ? "100% офлайн · 0 разрешений" : "Локальные сейвы · минимум данных";
+  const modeSummaryEn = priv.offlineOnly ? "100% Offline · 0 Permissions" : "Local Saves · Data Minimization";
 
   const ruSections = [
     {

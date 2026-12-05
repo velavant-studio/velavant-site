@@ -132,8 +132,8 @@
         "Google Play"
       ],
       "summary": {
-        "ru": "Игра полностью автономна: 0 разрешений Android, без учётных записей, рекламы, покупок и сторонних SDK-трекеров. Прогресс хранится локально на устройстве.",
-        "en": "100% offline game: 0 Android permissions, no accounts, no ads, no in-app purchases, and zero third-party tracking SDKs. Saves are stored locally on your device."
+        "ru": "Текущая сборка игры полностью автономна: 0 разрешений Android, без учётных записей и сторонних трекеров. Прогресс хранится локально на устройстве.",
+        "en": "The current release is 100% offline: 0 Android permissions, no accounts, and no third-party tracking SDKs. Saves are stored locally on your device."
       },
       "permissions": {
         "ru": [
@@ -148,8 +148,8 @@
         "en": "Campaign saves, settings, and Chronicle records are stored exclusively on the user's device inside the application's private sandboxed storage. They are never transmitted to external servers and are deleted automatically when you clear app data or uninstall the game."
       },
       "networkAndThirdParties": {
-        "ru": "В игру не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Приложение не устанавливает сетевых соединений. Магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) могут самостоятельно обрабатывать технические данные загрузки и обновлений согласно собственным политикам конфиденциальности.",
-        "en": "The game contains no advertising networks, analytics SDKs, telemetry modules, crash reporters, or social plugins, and makes no network connections. App stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) may independently process technical installation and update metadata under their own privacy policies."
+        "ru": "В текущую офлайн-сборку игры не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Приложение не устанавливает сетевых соединений. Если в будущих обновлениях будут добавлены сетевые функции или рекламные SDK, данная политика будет обновлена до их публикации. Магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) могут самостоятельно обрабатывать технические данные загрузки и обновлений согласно собственным политикам конфиденциальности.",
+        "en": "The current offline build contains no advertising networks, analytics SDKs, telemetry modules, crash reporters, or social plugins, and makes no network connections. If future updates introduce online features or ad SDKs, this policy will be updated prior to release. App stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) may independently process technical installation and update metadata under their own privacy policies."
       },
       "children": {
         "ru": "Возрастной рейтинг игры — 12+. Поскольку приложение не собирает никаких персональных данных и не имеет сетевых функций, оно не осуществляет сбор сведений о детях и соответствует требованиям 152-ФЗ, COPPA и GDPR в части защиты несовершеннолетних.",
@@ -161,7 +161,7 @@
       "fullTitle": "Порубежье: Сказ о воеводе и Нави",
       "statusLabel": "Релиз · Android / ПК",
       "genre": "Пошаговая славянская тактика · Офлайн",
-      "shortDesc": "Сказ о воеводе и Нави в духе русской книжной графики. Отстраивайте Острог, ведите дружину в гексовые бои 8×10 и раскрывайте 12 примет нечисти в 5 главах кампании — без рекламы, энергии и доната.",
+      "shortDesc": "Сказ о воеводе и Нави в духе русской книжной графики. Отстраивайте Острог, ведите дружину в гексовые бои 8×10 и раскрывайте 12 примет нечисти в 5 главах кампании — без pay-to-win и таймеров энергии.",
       "longDesc": [
         "Край острогов стоит на границе Нави и мира живых. Из-за реки ползёт ледяной туман, а с ним — орды нечисти: упыри, навки, волколаки, болотные колдуны и древние князья Нави.",
         "Возглавьте дружину воеводы Долослава, укрепите Острог, соберите ратников и богатырей и защитите родную землю от вечной зимы Марены. Игра создана в традициях русской книжной иллюстрации, полностью работает без интернета и удобно управляется одной рукой в портретной ориентации."
@@ -169,7 +169,7 @@
       "tags": [
         "Гексовая тактика 8×10",
         "Офлайн-кампания",
-        "Без рекламы и доната",
+        "Без pay-to-win",
         "Одной рукой"
       ],
       "storesNote": "Официальная сборка Velavant с GitHub Releases · AppGallery и Xiaomi GetApps готовятся к публикации",
@@ -213,15 +213,15 @@
       "fullTitle": "Porubezhye: Slavic Tactics RPG",
       "statusLabel": "Released · Android / PC",
       "genre": "Turn-Based Slavic Tactics · Offline",
-      "shortDesc": "A dark Slavic folklore tactics game inspired by classic illustrated tales. Rebuild the Keep, lead your warband into 8×10 hex battles, and uncover 12 omens across a 5-chapter campaign — zero ads or paywalls.",
+      "shortDesc": "A dark Slavic folklore tactics game inspired by classic illustrated tales. Rebuild the Keep, lead your warband into 8×10 hex battles, and uncover 12 omens across a 5-chapter campaign — no pay-to-win or stamina paywalls.",
       "longDesc": [
         "A frontier of wooden fortresses stands on the border between the living world and Nav. Icy mist creeps across the river, bringing hordes of mythological creatures: upyrs, navkas, volkolaks, swamp warlocks, and ancient princes of Nav.",
-        "Lead Voivode Doloslav's warband, fortify your Ostrog, recruit warriors and bogatyrs, and defend your homeland from Marena's eternal winter. Built for effortless one-handed portrait play with zero ads, zero timers, and full offline support."
+        "Lead Voivode Doloslav's warband, fortify your Ostrog, recruit warriors and bogatyrs, and defend your homeland from Marena's eternal winter. Built for effortless one-handed portrait play with zero stamina timers, no pay-to-win, and full offline support."
       ],
       "tags": [
         "8×10 Hex Tactics",
         "Offline Campaign",
-        "No Ads / No P2W",
+        "No Pay-to-Win",
         "One-Hand Play"
       ],
       "storesNote": "Official Velavant build via GitHub Releases · AppGallery & Xiaomi GetApps publishing in progress",
@@ -384,8 +384,8 @@
         "Google Play"
       ],
       "summary": {
-        "ru": "Детектив полностью автономен: 0 разрешений Android, без учётных записей, рекламы, встроенных покупок и сторонних SDK-трекеров. Прогресс расследований и Доски заговора хранится только локально на устройстве.",
-        "en": "100% offline detective game: 0 Android permissions, no accounts, no ads, no in-app purchases, and zero third-party tracking SDKs. Case progress and Conspiracy Board saves stay exclusively on your device."
+        "ru": "Текущая сборка детектива полностью автономна: 0 разрешений Android, без учётных записей и сторонних трекеров. Прогресс расследований и Доски заговора хранится локально на устройстве.",
+        "en": "The current release is 100% offline: 0 Android permissions, no accounts, and no third-party tracking SDKs. Case progress and Conspiracy Board saves stay on your device."
       },
       "permissions": {
         "ru": [
@@ -400,8 +400,8 @@
         "en": "Progress across all 9 cases, verdict scrolls, Conspiracy Board nodes, and audio settings are stored exclusively inside the app's private device storage (Android allowBackup is disabled). No data is ever sent to external servers, and all files are removed when you clear app data or uninstall the game."
       },
       "networkAndThirdParties": {
-        "ru": "В приложение не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Игра не устанавливает сетевых соединений. Магазины приложений и площадки дистрибуции могут самостоятельно обрабатывать технические данные загрузки согласно собственным политикам конфиденциальности.",
-        "en": "The game includes no ad networks, analytics SDKs, telemetry, crash reporters, or social plugins, and establishes no network connections. App stores or distribution platforms may independently process technical download metadata under their own privacy policies."
+        "ru": "В текущую офлайн-сборку приложения не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Игра не устанавливает сетевых соединений. Если в будущих обновлениях будут добавлены сетевые функции или рекламные SDK, данная политика будет обновлена до их публикации. Магазины приложений и площадки дистрибуции могут самостоятельно обрабатывать технические данные загрузки согласно собственным политикам конфиденциальности.",
+        "en": "The current offline build includes no ad networks, analytics SDKs, telemetry, crash reporters, or social plugins, and establishes no network connections. If future updates introduce online features or ad SDKs, this policy will be updated prior to release. App stores or distribution platforms may independently process technical download metadata under their own privacy policies."
       },
       "children": {
         "ru": "Возрастной рейтинг игры — 16+. Приложение не собирает персональные данные и не имеет сетевых функций, поэтому не осуществляет сбор сведений о несовершеннолетних и соответствует требованиям 152-ФЗ, COPPA и GDPR.",
@@ -413,7 +413,7 @@
       "fullTitle": "Crimson Dossier — Алое досье",
       "statusLabel": "Релиз · Android",
       "genre": "Нуарный детектив-дедукция · Офлайн",
-      "shortDesc": "Мобильный нуар-детектив 1928–1936 гг. в духе The Case of the Golden Idol и Return of the Obra Dinn. 9 запутанных дел, 77 озвученных реплик, 20 тактильных мини-игр и Доска заговора «Алая Пломба» — 100% офлайн, без рекламы и подсказок-спойлеров.",
+      "shortDesc": "Мобильный нуар-детектив 1928–1936 гг. в духе The Case of the Golden Idol и Return of the Obra Dinn. 9 запутанных дел, 77 озвученных реплик, 20 тактильных мини-игр и Доска заговора «Алая Пломба» — 100% офлайн и без подсказок-спойлеров.",
       "longDesc": [
         "1928–1936 годы. За чередой закрытых убийств, поддельных векселей и таинственных исчезновений скрывается тайная сеть «Алая Пломба». В «Crimson Dossier / Алое досье» вы не кликаете готовые ответы в диалогах — вы сами осматриваете места преступлений, вскрываете тайники, сличаете протоколы и вручную собираете картину ночи в свитках вердикта.",
         "Кампания объединяет 9 самостоятельных расследований в трёх актах, 144 нуарные иллюстрации в книжно-гравюрной эстетике, 77 озвученных реплик сыщика и подозреваемых, 20 тактильных мини-игр и общую Доску заговора, ведущую к финальному Мета-делу с тремя развязками. Игра работает полностью без интернета и поддерживает режим «Чистый сыщик» без наводок."
@@ -449,7 +449,7 @@
         },
         {
           "title": "100% офлайн и 0 разрешений",
-          "text": "Без интернета, рекламы, доната, учётных записей и скрытой телеметрии. Весь прогресс хранится локально на устройстве."
+          "text": "Без обязательного интернета, pay-to-win и учётных записей. Весь прогресс хранится локально на устройстве."
         }
       ],
       "systemRequirements": [
@@ -465,7 +465,7 @@
       "fullTitle": "Crimson Dossier — Noir Deduction Mystery",
       "statusLabel": "Released · Android",
       "genre": "Noir Deduction Detective · Offline",
-      "shortDesc": "A 1928–1936 mobile noir deduction game inspired by The Case of the Golden Idol and Return of the Obra Dinn. 9 cases, 77 voiced lines, 20 tactile mini-games, and the Crimson Seal conspiracy board — 100% offline with zero ads.",
+      "shortDesc": "A 1928–1936 mobile noir deduction game inspired by The Case of the Golden Idol and Return of the Obra Dinn. 9 cases, 77 voiced lines, 20 tactile mini-games, and the Crimson Seal conspiracy board — 100% offline with zero spoiler hand-holding.",
       "longDesc": [
         "1928–1936. Behind a trail of locked-room murders, forged promissory notes, and disappearances lurks a clandestine network known as the Crimson Seal. In Crimson Dossier, you never pick pre-chewed dialogue answers — you inspect crime scenes, crack secret compartments, cross-check witness protocols, and assemble each verdict scroll yourself.",
         "The full campaign spans 9 interconnected cases across three acts, 144 noir woodcut-inspired illustrations, 77 Russian-voiced lines for suspects and detective prologues, 20 tactile physical mini-games, and a Conspiracy Board leading into a 3-ending Meta-Case. Runs 100% offline with a Pure Detective no-hints mode."
@@ -501,7 +501,7 @@
         },
         {
           "title": "100% Offline & Zero Permissions",
-          "text": "No internet required, no ads, no in-app purchases, no accounts, and zero telemetry. Every save stays strictly on your device."
+          "text": "No internet required, no pay-to-win, no accounts, and zero permissions. Every save stays strictly on your device."
         }
       ],
       "systemRequirements": [
@@ -616,8 +616,8 @@
         "Google Play"
       ],
       "summary": {
-        "ru": "Проект находится в активной разработке. В автономном режиме данные хранятся только локально; сетевой кооперативный режим использует минимальный технический обмен для синхронизации сессии без рекламы и профилирования.",
-        "en": "Currently in active development. Standalone mode stores progress locally on device; optional online play uses minimal technical session sync with zero ad networks or user profiling."
+        "ru": "Проект находится в активной разработке. В автономном режиме данные хранятся локально; сетевой кооперативный режим использует минимальный технический обмен для синхронизации сессии.",
+        "en": "Currently in active development. Standalone mode stores progress locally on device; optional online play uses minimal technical session sync."
       },
       "permissions": {
         "ru": [
@@ -634,8 +634,8 @@
         "en": "Shelter progress, expedition chronicles, and settings are stored locally in the application's private device storage and are removed upon uninstallation. If cloud saves or co-op profiles are introduced prior to public release, this policy will be updated beforehand."
       },
       "networkAndThirdParties": {
-        "ru": "В проект не встраиваются рекламные сети, брокеры данных и коммерческие трекеры поведения. При использовании опционального сетевого режима передаются только минимальные технические пакеты состояния игровой сессии. Установка через магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) регулируется политиками соответствующих площадок.",
-        "en": "No advertising networks, data brokers, or commercial behavioral trackers are integrated into the project. Optional online sessions exchange only minimal technical game-state packets. Downloads through app stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) are governed by each store's own privacy policy."
+        "ru": "На текущем этапе разработки в проект не встроены рекламные сети и коммерческие брокеры данных. При использовании опционального сетевого режима передаются только минимальные технические пакеты состояния игровой сессии. Если к публичному релизу будут добавлены рекламные или монетизационные SDK, данный раздел будет обновлён заранее. Установка через магазины приложений (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) регулируется политиками соответствующих площадок.",
+        "en": "At the current stage of development, no advertising networks or commercial data brokers are integrated into the project. Optional online sessions exchange only minimal technical game-state packets. If advertising or monetization SDKs are introduced prior to public release, this section will be updated beforehand. Downloads through app stores (RuStore, Huawei AppGallery, Xiaomi GetApps, Samsung Galaxy Store, Google Play) are governed by each store's own privacy policy."
       },
       "children": {
         "ru": "Целевой возрастной рейтинг проекта — 16+. Студия не собирает осознанно персональные данные детей до 13/16 лет. Если вы считаете, что ребёнок направил нам персональные сведения по электронной почте, свяжитесь с support@velavant.ru для их немедленного удаления.",
@@ -682,7 +682,7 @@
         { "label": "Статус", "value": "Активная разработка (pre-release)" },
         { "label": "Целевые платформы", "value": "Android (landscape) · ПК (Windows)" },
         { "label": "Режимы", "value": "Автономный сектор и онлайн-артели" },
-        { "label": "Монетизация", "value": "Без pay-to-win и скрытой рекламы" }
+        { "label": "Монетизация", "value": "Без pay-to-win и агрессивного доната" }
       ]
     },
     "en": {
@@ -725,7 +725,7 @@
         { "label": "Status", "value": "Active Development (pre-release)" },
         { "label": "Target Platforms", "value": "Android (landscape) · PC (Windows)" },
         { "label": "Play Modes", "value": "Standalone sector & online crews" },
-        { "label": "Fair Play", "value": "No pay-to-win, no intrusive ads" }
+        { "label": "Fair Play", "value": "No pay-to-win, no intrusive monetization" }
       ]
     }
   }
