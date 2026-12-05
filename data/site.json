@@ -42,7 +42,7 @@
       "htmlLang": "ru",
       "locale": "ru_RU",
       "siteTitle": "Velavant — Независимая студия разработки игр и приложений",
-      "siteDescription": "Официальный сайт студии Velavant. Атмосферные инди-игры без рекламы и доната: Порубежье, Subterra и новые проекты.",
+      "siteDescription": "Официальный сайт студии Velavant. Атмосферные инди-игры без рекламы и доната: Порубежье, Crimson Dossier, Subterra и новые проекты.",
       "skipToContent": "Перейти к содержанию",
       "nav": {
         "games": "Игры",
@@ -68,7 +68,7 @@
         "eyebrow": "Независимая студия разработки · velavant.ru",
         "titleMain": "Игры с характером.",
         "titleAccent": "Без лишнего шума.",
-        "lead": "Создаём атмосферные тактические стратегии и выживачи с ручной графикой, выверенным ритмом и честным отношением к игроку — без рекламы, сундуков и скрытой телеметрии.",
+        "lead": "Создаём атмосферные тактические стратегии, нуарные детективы и выживачи с ручной графикой, выверенным ритмом и честным отношением к игроку — без рекламы, сундуков и скрытой телеметрии.",
         "ctaPrimary": "Смотреть релизы",
         "ctaSecondary": "Поддержка и Privacy",
         "trust": [
@@ -83,7 +83,7 @@
       "sections": {
         "releasesEyebrow": "Релизы студии",
         "releasesTitle": "Вышло и доступно",
-        "releasesNote": "Прямой переход в стор и на юридическую страницу проекта",
+        "releasesNote": "Прямое скачивание официальных APK, статус в сторах и юридические страницы проектов",
         "inDevEyebrow": "В разработке",
         "inDevTitle": "Следующий мир Velavant",
         "inDevNote": "Активная разработка — без заглушек и битых кнопок сторов",
@@ -186,8 +186,8 @@
         "faqTitle": "Ответы на основные вопросы",
         "faqItems": [
           {
-            "q": "Нужен ли интернет для игры в «Порубежье»?",
-            "a": "Нет. «Порубежье» работает на 100% офлайн: кампания Акта I, Вольная карта и Ратный двор не требуют подключения к сети, регистрации аккаунта или входа через сторонние сервисы."
+            "q": "Нужен ли интернет для игр «Порубежье» и Crimson Dossier?",
+            "a": "Нет. Оба проекта работают на 100% офлайн: кампания, режимы и все 9 дел расследований не требуют подключения к сети, регистрации аккаунта или входа через сторонние сервисы."
           },
           {
             "q": "Где хранятся сохранения и как их не потерять?",
@@ -198,8 +198,8 @@
             "a": "Нет. Мы принципиально не встраиваем межстраничную рекламу, таймеры энергии, лутбоксы и скрытую телеметрию. Релизы Velavant строятся вокруг честного игрового процесса."
           },
           {
-            "q": "В каких магазинах приложений выходят игры студии?",
-            "a": "«Порубежье» уже доступно в RuStore, а также готовится к публикации в Huawei AppGallery и Xiaomi GetApps. Все официальные ссылки всегда публикуются на страницах проектов velavant.ru."
+            "q": "Где скачать игры студии и в каких магазинах они выходят?",
+            "a": "Официальные Android APK-сборки «Порубежья» и Crimson Dossier доступны для прямого скачивания через GitHub Releases на страницах проектов velavant.ru. «Порубежье» проходит модерацию в RuStore, а публикации в Huawei AppGallery и Xiaomi GetApps готовятся."
           },
           {
             "q": "Когда появится публичная версия Subterra?",
@@ -222,17 +222,17 @@
           { "label": "Формат", "value": "Независимая студия разработки игр и приложений" },
           { "label": "Официальный сайт", "value": "https://velavant.ru" },
           { "label": "Контакт для прессы", "value": "support@velavant.ru" },
-          { "label": "Ключевые жанры", "value": "Пошаговая тактика, RPG, 2D Extraction-выживачи" },
+          { "label": "Ключевые жанры", "value": "Пошаговая тактика, нуарные детективы, 2D Extraction-выживачи" },
           { "label": "Принципы", "value": "0 рекламы, 0 трекеров, офлайн-приоритет, ручная графика" },
-          { "label": "Релизы и анонсы", "value": "Порубежье (вышла) · Subterra (в разработке)" },
+          { "label": "Релизы и анонсы", "value": "Порубежье (релиз) · Crimson Dossier (релиз) · Subterra (в разработке)" },
           { "label": "Платформы", "value": "Android · ПК (Windows)" }
         ],
         "boilerplateEyebrow": "Тексты для публикаций",
         "boilerplateTitle": "Готовые описания студии",
         "shortTitle": "Короткое описание (1 абзац)",
-        "shortText": "Velavant — независимая студия разработки игр, создающая атмосферные тактические стратегии и выживачи с ручной графикой и честным геймплеем без рекламы, доната и скрытой телеметрии.",
+        "shortText": "Velavant — независимая студия разработки игр, создающая атмосферные тактические стратегии, нуарные детективы и выживачи с ручной графикой и честным геймплеем без рекламы, доната и скрытой телеметрии.",
         "longTitle": "Развёрнутое описание",
-        "longText": "Velavant (Велавант — два паруса-крыла, устремлённые к четырёхлучевой звезде) — независимая студия разработки игр для Android и ПК. В основе каждого проекта — выразительная авторская визуальная эстетика, глубокие тактические механики и уважение к времени игрока: без рекламных вставок, таймеров энергии и навязчивых трекеров. Дебютный релиз студии — пошаговая славянская тактика «Порубежье», следующий проект в разработке — подземный 2D extraction-выживач Subterra.",
+        "longText": "Velavant (Велавант — два паруса-крыла, устремлённые к четырёхлучевой звезде) — независимая студия разработки игр для Android и ПК. В основе каждого проекта — выразительная авторская визуальная эстетика, глубокие тактические и дедуктивные механики и уважение к времени игрока: без рекламных вставок, таймеров энергии и навязчивых трекеров. Среди релизов студии — пошаговая славянская тактика «Порубежье» и нуарный детектив-дедукция Crimson Dossier (Алое досье); в активной разработке находится подземный 2D extraction-выживач Subterra.",
         "logosEyebrow": "Brand Assets",
         "logosTitle": "Логотипы и знак студии",
         "logosNote": "Разрешено свободное использование в обзорах, новостях, видеороликах и каталогах магазинов с упоминанием Velavant. Не искажайте пропорции и не перекрашивайте знак.",
@@ -257,7 +257,7 @@
       "htmlLang": "en",
       "locale": "en_US",
       "siteTitle": "Velavant — Independent Game & App Development Studio",
-      "siteDescription": "Official website of Velavant Studio. Atmospheric indie games with zero ads or pay-to-win: Porubezhye, Subterra, and upcoming titles.",
+      "siteDescription": "Official website of Velavant Studio. Atmospheric indie games with zero ads or pay-to-win: Porubezhye, Crimson Dossier, Subterra, and upcoming titles.",
       "skipToContent": "Skip to content",
       "nav": {
         "games": "Games",
@@ -283,7 +283,7 @@
         "eyebrow": "Independent Game Studio · velavant.ru",
         "titleMain": "Games with character.",
         "titleAccent": "Zero clutter.",
-        "lead": "We craft atmospheric tactical strategies and survival games with handcrafted art, tight pacing, and fair design — no ads, no lootboxes, no hidden telemetry.",
+        "lead": "We craft atmospheric tactical strategies, noir deduction mysteries, and survival games with handcrafted art, tight pacing, and fair design — no ads, no lootboxes, no hidden telemetry.",
         "ctaPrimary": "Explore Releases",
         "ctaSecondary": "Support & Privacy",
         "trust": [
@@ -298,7 +298,7 @@
       "sections": {
         "releasesEyebrow": "Studio Releases",
         "releasesTitle": "Out Now",
-        "releasesNote": "Direct store links and bilingual legal documentation",
+        "releasesNote": "Direct official APK downloads, store status, and bilingual legal pages",
         "inDevEyebrow": "In Development",
         "inDevTitle": "Next World from Velavant",
         "inDevNote": "Active production — clean roadmap without dead store links",
@@ -401,8 +401,8 @@
         "faqTitle": "Frequently Asked Questions",
         "faqItems": [
           {
-            "q": "Does Porubezhye require an internet connection?",
-            "a": "No. Porubezhye runs 100% offline: the Act I story campaign, Free Map, and Proving Grounds work without network access, user accounts, or external logins."
+            "q": "Do Porubezhye and Crimson Dossier require an internet connection?",
+            "a": "No. Both titles run 100% offline: full story campaigns, bonus modes, and all 9 detective cases work without network access, user accounts, or external logins."
           },
           {
             "q": "Where are save files stored and how do I keep my progress?",
@@ -413,8 +413,8 @@
             "a": "No. We build fair indie games with zero interstitial ads, zero stamina paywalls, zero lootboxes, and zero third-party tracking SDKs."
           },
           {
-            "q": "Which app stores distribute Velavant titles?",
-            "a": "Porubezhye is available on RuStore, with Huawei AppGallery and Xiaomi GetApps releases in progress. Official store links are always listed on velavant.ru project pages."
+            "q": "Where can I download Velavant games and which app stores carry them?",
+            "a": "Official Android APK builds of Porubezhye and Crimson Dossier are available for direct download via GitHub Releases on velavant.ru project pages. Porubezhye is currently in RuStore review, with Huawei AppGallery and Xiaomi GetApps listings in preparation."
           },
           {
             "q": "When will Subterra be available to play?",
@@ -437,17 +437,17 @@
           { "label": "Type", "value": "Independent Game & App Development Studio" },
           { "label": "Official Website", "value": "https://velavant.ru" },
           { "label": "Press Contact", "value": "support@velavant.ru" },
-          { "label": "Focus Genres", "value": "Turn-based tactics, RPG, 2D extraction survival" },
+          { "label": "Focus Genres", "value": "Turn-based tactics, noir deduction mysteries, 2D extraction survival" },
           { "label": "Principles", "value": "Zero ads, zero trackers, offline-first, handcrafted art" },
-          { "label": "Titles", "value": "Porubezhye (Released) · Subterra (In Development)" },
+          { "label": "Titles", "value": "Porubezhye (Released) · Crimson Dossier (Released) · Subterra (In Development)" },
           { "label": "Platforms", "value": "Android · PC (Windows)" }
         ],
         "boilerplateEyebrow": "Editorial Copy",
         "boilerplateTitle": "Ready-to-Use Descriptions",
         "shortTitle": "Short Description (1 paragraph)",
-        "shortText": "Velavant is an independent game studio crafting atmospheric tactical strategies and survival games with handcrafted art and fair design — zero ads, zero pay-to-win, and zero hidden telemetry.",
+        "shortText": "Velavant is an independent game studio crafting atmospheric tactical strategies, noir deduction mysteries, and survival games with handcrafted art and fair design — zero ads, zero pay-to-win, and zero hidden telemetry.",
         "longTitle": "Extended Description",
-        "longText": "Velavant — twin sails-wings reaching toward a four-pointed star — is an independent studio developing atmospheric games for Android and PC. Each project emphasizes distinct visual identity, tight tactical mechanics, and respect for player time without ad breaks, stamina timers, or tracking SDKs. The studio's debut release is the dark Slavic turn-based tactics RPG Porubezhye, followed by the upcoming 2D underground extraction survival game Subterra.",
+        "longText": "Velavant — twin sails-wings reaching toward a four-pointed star — is an independent studio developing atmospheric games for Android and PC. Each project emphasizes distinct visual identity, tight tactical or deductive mechanics, and respect for player time without ad breaks, stamina timers, or tracking SDKs. Studio releases include the dark Slavic turn-based tactics RPG Porubezhye and the 1928–1936 noir detective mystery Crimson Dossier, with the 2D underground extraction survival game Subterra currently in development.",
         "logosEyebrow": "Brand Assets",
         "logosTitle": "Studio Logos & Emblem",
         "logosNote": "Free to use in reviews, articles, videos, and store listings with credit to Velavant. Please keep original aspect ratios and colors intact.",

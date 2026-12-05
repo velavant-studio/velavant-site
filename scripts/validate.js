@@ -2,7 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { readJsonFile } = require("./utils");
+const { readJsonFile, readImageDimensions } = require("./utils");
 
 const DEFAULT_ROOT = path.resolve(__dirname, "..");
 const MAX_PROJECT_IMAGE_BYTES = 350 * 1024;
@@ -165,14 +165,22 @@ function validateDist(options = {}) {
         const ogResolved = resolveDistTarget(distDir, htmlFile, ogImgMatch[1]);
         if (!ogResolved.ok) {
           errors.push(`Broken og:image asset in ${relName}: ${ogResolved.reason}`);
+        } else {
+          const ogRel = ogImgMatch[1].split("#")[0].split("?")[0];
+          const ogAbs = path.join(distDir, ogRel.replace(/^\/+/, ""));
+          const dims = readImageDimensions(ogAbs);
+          if (!dims || dims.width !== 1200 || dims.height !== 630) {
+            const got = dims ? `${dims.width}x${dims.height}` : "unknown";
+            errors.push(`Invalid og:image dimensions in ${relName}: expected 1200x630, got ${got}`);
+          }
         }
       }
     }
-    if (!/<meta\s+property="og:image:width"\s+content="\d+"/i.test(content)) {
-      errors.push(`Missing og:image:width in ${relName}`);
+    if (!/<meta\s+property="og:image:width"\s+content="1200"/i.test(content)) {
+      errors.push(`Invalid or missing og:image:width (expected 1200) in ${relName}`);
     }
-    if (!/<meta\s+property="og:image:height"\s+content="\d+"/i.test(content)) {
-      errors.push(`Missing og:image:height in ${relName}`);
+    if (!/<meta\s+property="og:image:height"\s+content="630"/i.test(content)) {
+      errors.push(`Invalid or missing og:image:height (expected 630) in ${relName}`);
     }
     if (!/<meta\s+property="og:image:alt"\s+content="[^"]+"/i.test(content)) {
       errors.push(`Missing og:image:alt in ${relName}`);

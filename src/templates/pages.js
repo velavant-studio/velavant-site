@@ -27,6 +27,14 @@ function getProjectCover(project, lang) {
   return sanitizeUrl(project.assets.coverRu);
 }
 
+function renderDownloadIcon() {
+  return `<svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>`;
+}
+
 function renderStoreButtons(project, lang, compact) {
   const stores = (project.stores || []).filter((st) => st.available && sanitizeUrl(st.url));
   return stores
@@ -35,9 +43,27 @@ function renderStoreButtons(project, lang, compact) {
       const label = (st.label && (st.label[lang] || st.label.ru)) || st.id;
       const cls = st.primary ? "btn btn-primary" : "btn btn-secondary";
       const sizeCls = compact ? " btn-sm" : "";
-      return `<a class="${cls}${sizeCls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+      const iconHtml = st.type === "apk" ? `${renderDownloadIcon()}<span>${escapeHtml(label)}</span>` : escapeHtml(label);
+      return `<a class="${cls}${sizeCls}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${iconHtml}</a>`;
     })
     .join("\n              ");
+}
+
+function renderStoreBadges(project, lang) {
+  const badges = (project.storeBadges || []).filter(
+    (b) => b && b.label && (b.label[lang] || b.label.ru)
+  );
+  if (!badges.length) return "";
+  const items = badges
+    .map((b) => {
+      const text = b.label[lang] || b.label.ru;
+      const toneClass = b.tone === "review" ? "store-status-review" : "store-status-neutral";
+      return `<span class="store-status-badge ${toneClass}"><span class="store-status-dot" aria-hidden="true"></span><span>${escapeHtml(text)}</span></span>`;
+    })
+    .join("\n              ");
+  return `<div class="store-status-row">
+              ${items}
+            </div>`;
 }
 
 function renderHomePage(site, projects, lang) {
@@ -56,6 +82,7 @@ function renderHomePage(site, projects, lang) {
         .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
         .join("\n              ");
       const storeButtons = renderStoreButtons(project, lang, true);
+      const storeBadges = renderStoreBadges(project, lang);
 
       return `<article class="release-card">
           <div class="release-media">
@@ -81,6 +108,7 @@ function renderHomePage(site, projects, lang) {
               <a class="btn btn-secondary btn-sm" href="${escapeHtml(projectUrl)}">${escapeHtml(t.buttons.details)}</a>
               <a class="btn btn-ghost btn-sm" href="${escapeHtml(privacyUrl)}">${escapeHtml(t.buttons.privacyShort)}</a>
             </div>
+            ${storeBadges}
             ${loc.storesNote ? `<p class="store-footnote">${escapeHtml(loc.storesNote)}</p>` : ""}
           </div>
         </article>`;
@@ -292,6 +320,7 @@ function renderProjectPage(site, project, lang) {
     .join("\n            ");
 
   const storeButtons = renderStoreButtons(project, lang, false);
+  const storeBadges = renderStoreBadges(project, lang);
 
   const longDescHtml = (loc.longDesc || [])
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
@@ -374,6 +403,7 @@ function renderProjectPage(site, project, lang) {
               ${storeButtons}
               <a class="btn btn-secondary" href="${escapeHtml(privacyUrl)}">${escapeHtml(t.buttons.privacyShort)}</a>
             </div>
+            ${storeBadges}
             ${loc.storesNote ? `<p class="store-footnote">${escapeHtml(loc.storesNote)}</p>` : ""}
           </div>
         </div>
@@ -932,10 +962,15 @@ function renderProjectPrivacyPage(site, project) {
     }
   ];
 
+  const privacyHeadingTitle =
+    project.ru.title === project.en.title
+      ? project.ru.title
+      : `${project.ru.title} / ${project.en.title}`;
+
   return `    <section class="page-hero">
       <div class="container">
         <div class="eyebrow">RU + EN · 152-ФЗ / GDPR · /privacy/${escapeHtml(project.slug)}/</div>
-        <h1 class="page-title">${escapeHtml(project.ru.title)} / ${escapeHtml(project.en.title)} — Privacy Policy</h1>
+        <h1 class="page-title">${escapeHtml(privacyHeadingTitle)} — Privacy Policy</h1>
         <p class="page-lead">Официальная двуязычная политика конфиденциальности для магазинов приложений (${escapeHtml(storesList)}).</p>
         <div class="legal-jump-bar">
           <a class="btn btn-secondary btn-sm" href="#ru">Русская версия (RU)</a>

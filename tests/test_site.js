@@ -81,6 +81,9 @@ async function runTests() {
     const subOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "subterra", "og.jpg"));
     assert.deepEqual(subOg, { width: 1200, height: 630 });
 
+    const cdOg = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "crimson-dossier", "og.jpg"));
+    assert.deepEqual(cdOg, { width: 1200, height: 630 });
+
     const webpDims = readImageDimensions(path.join(ROOT_DIR, "assets", "projects", "porubezhye", "icon.webp"));
     assert.ok(webpDims && webpDims.width > 0 && webpDims.height > 0, "Expected valid WebP dimensions");
   });
@@ -89,7 +92,7 @@ async function runTests() {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-site-test-"));
     try {
       const built = buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
-      assert.ok(built.routesCount >= 14, `Expected >= 14 routes, got ${built.routesCount}`);
+      assert.ok(built.routesCount >= 17, `Expected >= 17 routes, got ${built.routesCount}`);
       assert.equal(fs.readFileSync(path.join(tmpDir, "CNAME"), "utf8").trim(), "velavant.ru");
 
       const homeHtml = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
@@ -118,12 +121,21 @@ async function runTests() {
         url: "javascript:alert(1)",
         label: { ru: "Evil", en: "Evil" }
       });
+      mutated[0].storeBadges = [
+        {
+          id: "xss-badge",
+          tone: "review",
+          label: { ru: `<img src=x onerror="alert(1)">`, en: `<img src=x onerror="alert(1)">` }
+        }
+      ];
 
       buildSite({ rootDir: ROOT_DIR, distDir: tmpDir, site, projects: mutated });
       const html = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
       assert.ok(!html.includes(`<script>alert("xss")</script>`), "Raw script tag leaked into HTML");
       assert.ok(html.includes(`&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;`));
       assert.ok(!html.includes("javascript:alert(1)"), "Unsafe javascript: URL leaked into HTML");
+      assert.ok(!html.includes(`<img src=x onerror="alert(1)">`), "Unescaped storeBadge payload leaked into HTML");
+      assert.ok(html.includes(`&lt;img src=x onerror=&quot;alert(1)&quot;&gt;`));
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
@@ -225,15 +237,37 @@ async function runTests() {
       const homeRu = await httpGet(port, "/");
       assert.equal(homeRu.status, 200);
       assert.ok(homeRu.body.includes("Порубежье"));
+      assert.ok(homeRu.body.includes("Crimson Dossier"));
       assert.ok(homeRu.body.includes("Subterra"));
+      assert.ok(homeRu.body.includes("На модерации в RuStore · скоро в сторе"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-site/releases/download/builds/Porubezhye.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-site/releases/download/builds/CrimsonDossier.apk"));
+      assert.ok(!homeRu.body.includes("rustore.ru/catalog/app/ru.porubezhye.game"), "Outdated direct RuStore link should be removed");
 
       const homeEn = await httpGet(port, "/en/");
       assert.equal(homeEn.status, 200);
       assert.ok(homeEn.body.includes("Porubezhye"));
+      assert.ok(homeEn.body.includes("Crimson Dossier"));
+      assert.ok(homeEn.body.includes("In RuStore review · coming soon"));
+      assert.ok(homeEn.body.includes("Download APK (Android, ~173 MB)"));
+      assert.ok(homeEn.body.includes("Download APK (Android, ~62 MB)"));
 
       const proj = await httpGet(port, "/projects/porubezhye/");
       assert.equal(proj.status, 200);
       assert.ok(proj.body.includes("Колесо умений"));
+      assert.ok(proj.body.includes("На модерации в RuStore · скоро в сторе"));
+      assert.ok(proj.body.includes("Porubezhye.apk"));
+
+      const cdProj = await httpGet(port, "/projects/crimson-dossier/");
+      assert.equal(cdProj.status, 200);
+      assert.ok(cdProj.body.includes("Алая Пломба"));
+      assert.ok(cdProj.body.includes("CrimsonDossier.apk"));
+      assert.ok(cdProj.body.includes("ru.kravtsov.crimson_dossier"));
+
+      const cdPriv = await httpGet(port, "/privacy/crimson-dossier/");
+      assert.equal(cdPriv.status, 200);
+      assert.ok(cdPriv.body.includes('lang="ru"') && cdPriv.body.includes('lang="en"'));
+      assert.ok(cdPriv.body.includes("ru.kravtsov.crimson_dossier") && cdPriv.body.includes("152-ФЗ") && cdPriv.body.includes("GDPR"));
 
       const priv = await httpGet(port, "/privacy/porubezhye/");
       assert.equal(priv.status, 200);

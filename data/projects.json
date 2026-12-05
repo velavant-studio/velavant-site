@@ -90,13 +90,24 @@
     },
     "stores": [
       {
-        "id": "rustore",
+        "id": "apk-direct",
+        "type": "apk",
         "available": true,
         "primary": true,
-        "url": "https://www.rustore.ru/catalog/app/ru.porubezhye.game",
+        "url": "https://github.com/velavant-studio/velavant-site/releases/download/builds/Porubezhye.apk",
         "label": {
-          "ru": "Скачать в RuStore",
-          "en": "Get on RuStore"
+          "ru": "Скачать APK (Android, ~173 МБ)",
+          "en": "Download APK (Android, ~173 MB)"
+        }
+      }
+    ],
+    "storeBadges": [
+      {
+        "id": "rustore",
+        "tone": "review",
+        "label": {
+          "ru": "На модерации в RuStore · скоро в сторе",
+          "en": "In RuStore review · coming soon"
         }
       }
     ],
@@ -161,7 +172,7 @@
         "Без рекламы и доната",
         "Одной рукой"
       ],
-      "storesNote": "AppGallery и Xiaomi GetApps — готовится публикация",
+      "storesNote": "Официальная сборка Velavant с GitHub Releases · AppGallery и Xiaomi GetApps готовятся к публикации",
       "coverAlt": "Порубежье — пошаговая славянская тактика в стиле тёмного фэнтези",
       "features": [
         {
@@ -213,7 +224,7 @@
         "No Ads / No P2W",
         "One-Hand Play"
       ],
-      "storesNote": "AppGallery & Xiaomi GetApps — publishing in progress",
+      "storesNote": "Official Velavant build via GitHub Releases · AppGallery & Xiaomi GetApps publishing in progress",
       "coverAlt": "Porubezhye — dark Slavic folklore turn-based tactical RPG",
       "features": [
         {
@@ -251,10 +262,262 @@
     }
   },
   {
+    "slug": "crimson-dossier",
+    "status": "released",
+    "featured": true,
+    "order": 2,
+    "packageId": "ru.kravtsov.crimson_dossier",
+    "version": "1.0.0",
+    "ageRating": "16+",
+    "platforms": ["Android"],
+    "assets": {
+      "coverRu": "/assets/projects/crimson-dossier/cover_ru.webp",
+      "coverEn": "/assets/projects/crimson-dossier/cover_en.webp",
+      "ogImage": "/assets/projects/crimson-dossier/og.jpg",
+      "icon": "/assets/projects/crimson-dossier/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/crimson-dossier/01_hub.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Crimson Dossier — картотека дел 1928–1936 и режим «Чистый сыщик»",
+            "en": "Crimson Dossier — 1928–1936 case archive hub and Pure Detective mode"
+          },
+          "caption": {
+            "ru": "Картотека из 9 дел 1928–1936 и режим «Чистый сыщик»",
+            "en": "Archive of 9 cases (1928–1936) and Pure Detective mode"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/02_prologue.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Crimson Dossier — иллюстрированный пролог Дела № 1 с озвучкой сыщика",
+            "en": "Crimson Dossier — illustrated Case #1 prologue with voice acting"
+          },
+          "caption": {
+            "ru": "Иллюстрированные прологи и 77 озвученных реплик",
+            "en": "Illustrated prologues and 77 voiced lines"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/03_dossier.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Crimson Dossier — работа с протоколом свидетеля и приобщение улик в досье",
+            "en": "Crimson Dossier — witness protocol analysis and evidence tagging in the dossier"
+          },
+          "caption": {
+            "ru": "Разбор протоколов, улик и противоречий в досье",
+            "en": "Analyzing witness transcripts, documents, and contradictions"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/04_verdict.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Crimson Dossier — доска свитков вердикта для самостоятельной дедукции",
+            "en": "Crimson Dossier — deduction verdict scroll board with fillable slots"
+          },
+          "caption": {
+            "ru": "Доска свитков: соберите вердикт без угадайки",
+            "en": "Verdict scrolls: deduce the full timeline without hand-holding"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/05_minigame.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Crimson Dossier — тактильная мини-игра сборки разорванного векселя",
+            "en": "Crimson Dossier — tactile mini-game reconstructing a torn promissory note"
+          },
+          "caption": {
+            "ru": "20 тактильных мини-игр: тайники, часы, конверты, векселя",
+            "en": "20 tactile mini-games: locks, clocks, envelopes, and torn notes"
+          }
+        },
+        {
+          "src": "/assets/projects/crimson-dossier/06_board.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Crimson Dossier — Доска заговора «Алая Пломба» со связями между делами",
+            "en": "Crimson Dossier — Crimson Seal conspiracy board linking all 9 cases"
+          },
+          "caption": {
+            "ru": "Доска заговора «Алая Пломба» и финальное Мета-дело",
+            "en": "Crimson Seal conspiracy board and final Meta-Case"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "apk-direct",
+        "type": "apk",
+        "available": true,
+        "primary": true,
+        "url": "https://github.com/velavant-studio/velavant-site/releases/download/builds/CrimsonDossier.apk",
+        "label": {
+          "ru": "Скачать APK (Android, ~62 МБ)",
+          "en": "Download APK (Android, ~62 MB)"
+        }
+      }
+    ],
+    "privacy": {
+      "effectiveDate": "2026-12-05",
+      "effectiveDateDisplay": {
+        "ru": "5 декабря 2026 г.",
+        "en": "December 5, 2026"
+      },
+      "collectsData": false,
+      "offlineOnly": true,
+      "hasAccounts": false,
+      "hasAds": false,
+      "hasIap": false,
+      "hasThirdPartySdk": false,
+      "permissionsCount": 0,
+      "storesTargeted": [
+        "RuStore",
+        "Huawei AppGallery",
+        "Xiaomi GetApps",
+        "Samsung Galaxy Store",
+        "Google Play"
+      ],
+      "summary": {
+        "ru": "Детектив полностью автономен: 0 разрешений Android, без учётных записей, рекламы, встроенных покупок и сторонних SDK-трекеров. Прогресс расследований и Доски заговора хранится только локально на устройстве.",
+        "en": "100% offline detective game: 0 Android permissions, no accounts, no ads, no in-app purchases, and zero third-party tracking SDKs. Case progress and Conspiracy Board saves stay exclusively on your device."
+      },
+      "permissions": {
+        "ru": [
+          "Приложение не запрашивает ни одного системного разрешения Android (0 разрешений: без доступа к интернету, геолокации, камере, микрофону, контактам, телефонной книге или внешнему хранилищу)."
+        ],
+        "en": [
+          "The application requests zero Android system permissions (0 permissions: no internet, location, camera, microphone, contacts, phone state, or external storage access)."
+        ]
+      },
+      "storage": {
+        "ru": "Прогресс по 9 делам, заполненные свитки вердиктов, узлы Доски заговора и настройки звука хранятся исключительно локально в изолированной памяти приложения (allowBackup отключён). Данные никогда не передаются на внешние серверы и полностью удаляются при очистке данных приложения или его деинсталляции.",
+        "en": "Progress across all 9 cases, verdict scrolls, Conspiracy Board nodes, and audio settings are stored exclusively inside the app's private device storage (Android allowBackup is disabled). No data is ever sent to external servers, and all files are removed when you clear app data or uninstall the game."
+      },
+      "networkAndThirdParties": {
+        "ru": "В приложение не встроены рекламные сети, аналитические SDK, модули телеметрии, краш-репортеры или социальные плагины. Игра не устанавливает сетевых соединений. Магазины приложений и площадки дистрибуции могут самостоятельно обрабатывать технические данные загрузки согласно собственным политикам конфиденциальности.",
+        "en": "The game includes no ad networks, analytics SDKs, telemetry, crash reporters, or social plugins, and establishes no network connections. App stores or distribution platforms may independently process technical download metadata under their own privacy policies."
+      },
+      "children": {
+        "ru": "Возрастной рейтинг игры — 16+. Приложение не собирает персональные данные и не имеет сетевых функций, поэтому не осуществляет сбор сведений о несовершеннолетних и соответствует требованиям 152-ФЗ, COPPA и GDPR.",
+        "en": "The game carries a 16+ age rating. Because the app collects zero personal data and has no network features, it never collects information from minors and complies with COPPA, GDPR, and Russian Federal Law No. 152-FZ."
+      }
+    },
+    "ru": {
+      "title": "Crimson Dossier",
+      "fullTitle": "Crimson Dossier — Алое досье",
+      "statusLabel": "Релиз · Android",
+      "genre": "Нуарный детектив-дедукция · Офлайн",
+      "shortDesc": "Мобильный нуар-детектив 1928–1936 гг. в духе The Case of the Golden Idol и Return of the Obra Dinn. 9 запутанных дел, 77 озвученных реплик, 20 тактильных мини-игр и Доска заговора «Алая Пломба» — 100% офлайн, без рекламы и подсказок-спойлеров.",
+      "longDesc": [
+        "1928–1936 годы. За чередой закрытых убийств, поддельных векселей и таинственных исчезновений скрывается тайная сеть «Алая Пломба». В «Crimson Dossier / Алое досье» вы не кликаете готовые ответы в диалогах — вы сами осматриваете места преступлений, вскрываете тайники, сличаете протоколы и вручную собираете картину ночи в свитках вердикта.",
+        "Кампания объединяет 9 самостоятельных расследований в трёх актах, 144 нуарные иллюстрации в книжно-гравюрной эстетике, 77 озвученных реплик сыщика и подозреваемых, 20 тактильных мини-игр и общую Доску заговора, ведущую к финальному Мета-делу с тремя развязками. Игра работает полностью без интернета и поддерживает режим «Чистый сыщик» без наводок."
+      ],
+      "tags": [
+        "9 дел · 1928–1936",
+        "77 озвучек",
+        "20 мини-игр",
+        "100% офлайн"
+      ],
+      "storesNote": "Официальная офлайн-сборка Velavant (GitHub Releases) · Публикация в сторах готовится",
+      "coverAlt": "Crimson Dossier (Алое досье) — нуарный детектив-дедукция 1928–1936",
+      "features": [
+        {
+          "title": "9 дел и Доска заговора «Алая Пломба»",
+          "text": "Три акта расследований 1928–1936 годов, связанные единой Доской заговора из 9 узлов и финальным Мета-делом с тремя концовками."
+        },
+        {
+          "title": "Честная дедукция без спойлеров",
+          "text": "В духе Golden Idol и Obra Dinn: восстанавливайте хронологию, мотивы и виновников в свитках вердикта с защитой от слепого перебора и режимом «Чистый сыщик»."
+        },
+        {
+          "title": "77 озвученных реплик и 13 тем",
+          "text": "Все 27 подозреваемых в 9 делах и сыщик говорят уникальными голосами в очных ставках и прологах под авторский нуарный саундтрек."
+        },
+        {
+          "title": "20 тактильных мини-игр",
+          "text": "Вскрывайте тайники, собирайте разорванные векселя, очищайте часы от сажи, подбирайте шифры и исследуйте конверты с виброоткликом."
+        },
+        {
+          "title": "144 нуарные гравюры и адаптивный интерфейс",
+          "text": "Эстетика стола детектива — тёмное дерево, состаренная бумага, латунь и сургуч, с поддержкой портрета, ландшафта и крупного шрифта до 200%."
+        },
+        {
+          "title": "100% офлайн и 0 разрешений",
+          "text": "Без интернета, рекламы, доната, учётных записей и скрытой телеметрии. Весь прогресс хранится локально на устройстве."
+        }
+      ],
+      "systemRequirements": [
+        { "label": "Платформа", "value": "Android 7.0+ (API 24+, arm64-v8a)" },
+        { "label": "Размер и память", "value": "APK ~62 МБ · ~150 МБ свободного места" },
+        { "label": "Интернет", "value": "Не требуется (100% офлайн)" },
+        { "label": "Разрешения Android", "value": "0 разрешений" },
+        { "label": "Язык игры", "value": "Русский (текст и 77 озвученных реплик)" }
+      ]
+    },
+    "en": {
+      "title": "Crimson Dossier",
+      "fullTitle": "Crimson Dossier — Noir Deduction Mystery",
+      "statusLabel": "Released · Android",
+      "genre": "Noir Deduction Detective · Offline",
+      "shortDesc": "A 1928–1936 mobile noir deduction game inspired by The Case of the Golden Idol and Return of the Obra Dinn. 9 cases, 77 voiced lines, 20 tactile mini-games, and the Crimson Seal conspiracy board — 100% offline with zero ads.",
+      "longDesc": [
+        "1928–1936. Behind a trail of locked-room murders, forged promissory notes, and disappearances lurks a clandestine network known as the Crimson Seal. In Crimson Dossier, you never pick pre-chewed dialogue answers — you inspect crime scenes, crack secret compartments, cross-check witness protocols, and assemble each verdict scroll yourself.",
+        "The full campaign spans 9 interconnected cases across three acts, 144 noir woodcut-inspired illustrations, 77 Russian-voiced lines for suspects and detective prologues, 20 tactile physical mini-games, and a Conspiracy Board leading into a 3-ending Meta-Case. Runs 100% offline with a Pure Detective no-hints mode."
+      ],
+      "tags": [
+        "9 Cases · 1928–1936",
+        "77 Voiced Lines",
+        "20 Mini-Games",
+        "100% Offline"
+      ],
+      "storesNote": "Official offline Velavant build (GitHub Releases) · Store listings coming soon",
+      "coverAlt": "Crimson Dossier — 1928–1936 noir deduction detective game",
+      "features": [
+        {
+          "title": "9 Cases & Crimson Seal Conspiracy Board",
+          "text": "Three acts of 1928–1936 investigations tied together by a 9-node Conspiracy Board and a finale Meta-Case with three distinct endings."
+        },
+        {
+          "title": "Pure Deduction Without Spoilers",
+          "text": "Inspired by Golden Idol and Obra Dinn: reconstruct timelines, motives, and culprits on verdict scrolls with brute-force protection and Pure Detective mode."
+        },
+        {
+          "title": "77 Voiced Lines & 13 Noir Tracks",
+          "text": "All 27 suspects across 9 cases and the detective feature distinct Russian voice acting across confrontations and prologues."
+        },
+        {
+          "title": "20 Tactile Investigation Mini-Games",
+          "text": "Reassemble torn promissory notes, inspect soot-covered clocks, open sealed envelopes, and crack ciphers with subtle haptic feedback."
+        },
+        {
+          "title": "144 Noir Illustrations & Accessible UI",
+          "text": "Dark wood, aged paper, brass, and crimson wax seal art direction with full portrait/landscape layout and up to 200% font scaling."
+        },
+        {
+          "title": "100% Offline & Zero Permissions",
+          "text": "No internet required, no ads, no in-app purchases, no accounts, and zero telemetry. Every save stays strictly on your device."
+        }
+      ],
+      "systemRequirements": [
+        { "label": "Platform", "value": "Android 7.0+ (API 24+, arm64-v8a)" },
+        { "label": "Download & Storage", "value": "~62 MB APK · ~150 MB free space" },
+        { "label": "Connection", "value": "Not required (100% offline)" },
+        { "label": "Android Permissions", "value": "0 permissions requested" },
+        { "label": "In-game Language", "value": "Russian (UI & 77 voiced lines)" }
+      ]
+    }
+  },
+  {
     "slug": "subterra",
     "status": "in_dev",
     "featured": false,
-    "order": 2,
+    "order": 3,
     "packageId": "ru.velavant.subterra",
     "version": {
       "ru": "В разработке",

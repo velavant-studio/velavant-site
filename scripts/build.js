@@ -211,12 +211,16 @@ function buildSite(options = {}) {
     const privDesc =
       (project.privacy && project.privacy.summary && project.privacy.summary.en) ||
       `Bilingual RU/EN Privacy Policy for ${project.en.title} (${project.packageId || project.slug}) by ${site.brand}.`;
+    const privacyDocTitle =
+      project.ru.title === project.en.title
+        ? project.ru.title
+        : `${project.ru.title} / ${project.en.title}`;
     writeRouteHtml(
       route,
       renderLayout({
         site,
         lang: "ru",
-        title: `${project.ru.title} / ${project.en.title} — Privacy Policy · ${site.brand}`,
+        title: `${privacyDocTitle} — Privacy Policy · ${site.brand}`,
         description: privDesc,
         canonicalPath: route,
         altRuPath: `${route}#ru`,
