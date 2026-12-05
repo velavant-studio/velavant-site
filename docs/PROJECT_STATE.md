@@ -3,7 +3,7 @@
 Последнее обновление: `2026-12-05`
 
 ## Оперативный срез (NOW / NEXT)
-- **NOW (05.12.2026):** **ПРОДАКШН ЗАПУЩЕН!** Сайт **`https://velavant.ru/`** успешно развёрнут на GitHub Pages (`velavant-studio/velavant-site`) с принудительным HTTPS, редиректом `www.velavant.ru → velavant.ru` (`301`) и рабочей почтой `support@velavant.ru` (ImprovMX `MX1/MX2 + SPF` на DNS SpaceWeb):
+- **NOW (05.12.2026):** **ПРОДАКШН ЗАПУЩЕН!** Сайт **`https://velavant.ru/`** успешно развёрнут на GitHub Pages (`velavant-studio/velavant-site`, `Enforce HTTPS`, `301` с `www`) на домене в **SpaceWeb** с работающей входящей/исходящей почтой **`support@velavant.ru`** (**ImprovMX** `MX1/MX2` + **Gmail SMTP** + `SPF` + `_dmarc`). Полная боевая схема и таблица DNS зафиксированы в [docs/DEPLOY_DNS.md](DEPLOY_DNS.md).
   - **Проверка продакшена (`200 OK` по HTTPS):** `/`, `/en/`, `/projects/porubezhye/`, `/projects/subterra/`, `/privacy/`, `/privacy/porubezhye/`, `/privacy/subterra/`, `/terms/`, `/support/`, `/press/`, `/assets/brand/velavant_og_1200x630.jpg`.
   - **OpenGraph / Twitter `1200×630`:** фирменная карточка студии `assets/brand/velavant_og_1200x630.jpg` (`60.4 KB`), проектные `porubezhye/og.jpg` (`124.4 KB`) и `subterra/og.jpg` (`30.5 KB`) в точном `1200×630`; zero-dependency парсер `readImageDimensions` (`scripts/utils.js`) + `resolveOgMeta` (`scripts/build.js`).
   - **Доступность и адаптив `360–1440px`:** `--text-muted: #8693AD` (WCAG AA >= `5.2:1`), focus trap (`Tab`/`Shift+Tab`) + `Home`/`End` в лайтбоксе (`src/scripts/site.js`), `@media (max-width: 420px)` (`src/styles/main.css`).

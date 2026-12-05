@@ -48,3 +48,33 @@ curl.exe -I https://velavant.ru/terms/
 
 ## 5. Почта `support@velavant.ru`
 Если почтовый ящик `support@velavant.ru` привязан к этому же домену, **не удаляйте** существующие `MX`, `TXT` (`SPF`, `DKIM`, `DMARC`) записи в зоне DNS — они полностью независимы от `A`-записей GitHub Pages.
+
+## 6. Текущая боевая схема реализации (`velavant.ru`, запущено 2026-12-05)
+
+| Компонент | Текущая реализация | Примечания |
+|-----------|--------------------|------------|
+| **Репозиторий и CI/CD** | GitHub Organization `velavant-studio` → `velavant-studio/velavant-site` (`Public`, ветка `main`) | Автодеплой через `.github/workflows/deploy.yml` (`build → validate → test → Pages`) за ~30 сек после `git push`. Локальный `git config` коммитов: `Velavant <support@velavant.ru>`. |
+| **Хостинг и SSL** | **GitHub Pages** (`Source: GitHub Actions`), Custom domain `velavant.ru`, **Enforce HTTPS** включён | `0 ₽/мес`, автоматический Let's Encrypt, редирект `www.velavant.ru → velavant.ru` (`301`). |
+| **Регистратор и DNS** | **SpaceWeb** (`ns1/ns2.spaceweb.ru`, `ns3/ns4.spaceweb.pro`) | Ежегодное продление `.ru`. Все DNS-записи управляются в панели SpaceWeb → «Мои домены» → `DNS`. |
+| **Входящая почта** | **ImprovMX** (бесплатный тариф) | Алиасы `support@velavant.ru` и `*@velavant.ru` пересылаются на рабочий Gmail владельца (в Gmail настроен фильтр `Кому: @velavant.ru → Никогда не отправлять в спам`). |
+| **Исходящая почта** | **Gmail «Отправлять письма как»** (`smtp.gmail.com:587`, TLS + Google App Password) | В Gmail включён режим ответа с адреса получения (`support@velavant.ru`). При необходимости собственного DKIM в будущем можно переключить `MX` на Zoho Free / Timeweb / SpaceWeb. |
+
+### Актуальная таблица DNS-записей `velavant.ru` (в SpaceWeb)
+
+| Поддомен | Тип | Значение | Назначение |
+|----------|-----|----------|------------|
+| *(пусто / `@`)* | `A` | `185.199.108.153` | GitHub Pages |
+| *(пусто / `@`)* | `A` | `185.199.109.153` | GitHub Pages |
+| *(пусто / `@`)* | `A` | `185.199.110.153` | GitHub Pages |
+| *(пусто / `@`)* | `A` | `185.199.111.153` | GitHub Pages |
+| `www` | `CNAME` | `velavant-studio.github.io.` | Редирект `www → velavant.ru` |
+| *(пусто / `@`)* | `MX` (10) | `mx1.improvmx.com.` | Входящая почта (ImprovMX) |
+| *(пусто / `@`)* | `MX` (20) | `mx2.improvmx.com.` | Резервный MX (ImprovMX) |
+| `@` | `TXT` | `v=spf1 include:spf.improvmx.com include:_spf.google.com ~all` | SPF для ImprovMX + исходящей почты через Gmail |
+| `_dmarc` | `TXT` | `v=DMARC1; p=none;` | Мягкая политика DMARC |
+
+### Регламент обновления сайта
+1. Внести правки (например, в `data/site.json` или `data/projects.json`).
+2. Проверить локально: `node scripts/build.js`, `node scripts/validate.js`, `node tests/test_site.js`.
+3. Сделать `git commit` и `git push origin main` — GitHub Actions автоматически обновит `https://velavant.ru/`.
+
