@@ -1,5 +1,5 @@
 param(
-  [string]$Repo = "velavant-studio/velavant-site",
+  [string]$Repo = "velavant-studio/velavant-studio",
   [string]$Tag = "builds",
   [string]$PorubezhyeApk = "K:\DEV\porubezhye\build\porubezhye-release.apk",
   [string]$CrimsonDossierApk = "K:\DEV\crimson_dossier\build\app\outputs\flutter-apk\app-release.apk",

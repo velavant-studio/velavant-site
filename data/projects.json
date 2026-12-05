@@ -94,7 +94,7 @@
         "type": "apk",
         "available": true,
         "primary": true,
-        "url": "https://github.com/velavant-studio/velavant-site/releases/download/builds/Porubezhye.apk",
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk",
         "label": {
           "ru": "Скачать APK (Android, ~173 МБ)",
           "en": "Download APK (Android, ~173 MB)"
@@ -356,7 +356,7 @@
         "type": "apk",
         "available": true,
         "primary": true,
-        "url": "https://github.com/velavant-studio/velavant-site/releases/download/builds/CrimsonDossier.apk",
+        "url": "https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk",
         "label": {
           "ru": "Скачать APK (Android, ~62 МБ)",
           "en": "Download APK (Android, ~62 MB)"

@@ -89,7 +89,7 @@ async function runTests() {
   });
 
   test("buildSite + validateDist pass cleanly in isolated temp dir", () => {
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-site-test-"));
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "velavant-studio-test-"));
     try {
       const built = buildSite({ rootDir: ROOT_DIR, distDir: tmpDir });
       assert.ok(built.routesCount >= 17, `Expected >= 17 routes, got ${built.routesCount}`);
@@ -240,8 +240,8 @@ async function runTests() {
       assert.ok(homeRu.body.includes("Crimson Dossier"));
       assert.ok(homeRu.body.includes("Subterra"));
       assert.ok(homeRu.body.includes("На модерации в RuStore · скоро в сторе"));
-      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-site/releases/download/builds/Porubezhye.apk"));
-      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-site/releases/download/builds/CrimsonDossier.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/Porubezhye.apk"));
+      assert.ok(homeRu.body.includes("https://github.com/velavant-studio/velavant-studio/releases/download/builds/CrimsonDossier.apk"));
       assert.ok(!homeRu.body.includes("rustore.ru/catalog/app/ru.porubezhye.game"), "Outdated direct RuStore link should be removed");
 
       const homeEn = await httpGet(port, "/en/");

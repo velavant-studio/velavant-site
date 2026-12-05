@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Официальный сайт студии разработки **Velavant** (`https://velavant.ru`): витрина игр и проектов, лендинги релизов, пресс-кит, поддержка и двуязычные политики конфиденциальности (RU + EN) для всех сторов.
+Центр медийки и официальный сайт студии разработки **Velavant** (`velavant-studio`, `https://velavant.ru`): публичная витрина игр и проектов, лендинги релизов, раздача официальных APK (GitHub Releases `builds`), пресс-кит, поддержка, двуязычные политики конфиденциальности (RU + EN) для всех сторов, а также публичные тексты и посты для официального Telegram-канала `@velavant_studio` (`K:\DEV\tools\velavant_tg.py`).
 Owner: Vladislav Kravtsov. Reply in Russian, address owner in male gender.
-Stack: Node.js (zero-dependency static site generator) + чистый HTML5/CSS3/Vanilla JS, деплой на GitHub Pages (`CNAME: velavant.ru`, автоматический HTTPS).
+Stack: Node.js (zero-dependency static site generator) + чистый HTML5/CSS3/Vanilla JS, деплой на GitHub Pages (`velavant-studio/velavant-studio`, `CNAME: velavant.ru`, автоматический HTTPS).
 
 ## Commands
 - Build: `node scripts/build.js`

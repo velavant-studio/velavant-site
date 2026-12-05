@@ -1,4 +1,4 @@
-# MAP — `velavant-site` (`velavant.ru`)
+# MAP — `velavant-studio` (`velavant.ru` · медийка и сайт)
 
 ## Структура репозитория
 - `assets/brand/` — фирменные логотипы, знак и OG-карточка Velavant (`velavant_logo_{1024,512,216}.png`, `velavant_mark_512.png`, `velavant_og_1200x630.jpg`).

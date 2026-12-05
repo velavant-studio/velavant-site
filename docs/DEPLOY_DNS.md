@@ -53,7 +53,7 @@ curl.exe -I https://velavant.ru/terms/
 
 | Компонент | Текущая реализация | Примечания |
 |-----------|--------------------|------------|
-| **Репозиторий и CI/CD** | GitHub Organization `velavant-studio` → `velavant-studio/velavant-site` (`Public`, ветка `main`) | Автодеплой через `.github/workflows/deploy.yml` (`build → validate → test → Pages`) за ~30 сек после `git push`. Локальный `git config` коммитов: `Velavant <support@velavant.ru>`. |
+| **Репозиторий и CI/CD** | GitHub Organization `velavant-studio` → `velavant-studio/velavant-studio` (`Public`, ветка `main`) | Автодеплой через `.github/workflows/deploy.yml` (`build → validate → test → Pages`) за ~30 сек после `git push`. Локальный `git config` коммитов: `Velavant <support@velavant.ru>`. |
 | **Хостинг и SSL** | **GitHub Pages** (`Source: GitHub Actions`), Custom domain `velavant.ru`, **Enforce HTTPS** включён | `0 ₽/мес`, автоматический Let's Encrypt, редирект `www.velavant.ru → velavant.ru` (`301`). |
 | **Регистратор и DNS** | **SpaceWeb** (`ns1/ns2.spaceweb.ru`, `ns3/ns4.spaceweb.pro`) | Ежегодное продление `.ru`. Все DNS-записи управляются в панели SpaceWeb → «Мои домены» → `DNS`. |
 | **Входящая почта** | **ImprovMX** (бесплатный тариф) | Алиасы `support@velavant.ru` и `*@velavant.ru` пересылаются на рабочий Gmail владельца (в Gmail настроен фильтр `Кому: @velavant.ru → Никогда не отправлять в спам`). |
