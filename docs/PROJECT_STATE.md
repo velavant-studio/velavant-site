@@ -3,8 +3,8 @@
 Последнее обновление: `2026-12-05`
 
 ## Оперативный срез (NOW / NEXT)
-- **NOW (05.12.2026):** Инициализирован и закоммичен каркас проекта `K:\DEV\velavant-site` (`AGENTS.md`, `CLAUDE.md`, `docs/VISION.md`, `docs/MAP.md`, `docs/ROADMAP.md`, `docs/tasks/_template.md`, бренд-ассеты из `K:\DEV\brand\velavant\`); `VISION.md` и `Critical paths` утверждены владельцем.
-- **NEXT:** Этап 1 (`[якорь]`) — собрать эталонный визуальный макет главной страницы `velavant.ru` в `dev/` (палитра Velavant 1D, desktop `1440×900` + mobile `390×844`) и показать скриншоты владельцу.
+- **NOW (05.12.2026):** Выполнен Этап 1 (`[якорь]`): собран эталонный макет главной страницы `velavant.ru` в `dev/anchor.html` (палитра 1D `#0A0B0F` / `#0F1014` / `#EEF2F8` / `#9B34F2 -> #EC45B6`, hero с монолитом логотипа Velavant, релизная карточка «Порубежье», карточка «Subterra» в разработке, принципы студии, контакты `support@velavant.ru`, быстрые ссылки `/privacy/*`, живой переключатель `RU / EN`, `0` ошибок консоли и `0 px` горизонтального переполнения на `1440×900` и `390×844`). Сняты рендеры `dev/anchor_desktop.png`, `dev/anchor_desktop_fold.png`, `dev/anchor_mobile.png`, `dev/anchor_mobile_fold.png` — ожидает «ок» владельца.
+- **NEXT:** После «ок» владельца (и подтверждения имени бренда) — Этап 2: `data/site.json`, `data/projects.json`, оптимизация ассетов в `assets/projects/`, генератор `scripts/build.js`, валидатор `scripts/validate.js`, локальный сервер `scripts/serve.js`, автотесты `tests/test_site.js`, главная `/`, `/en/` и страницы проектов `/projects/<slug>/`.
 
 ## Реестр временных заглушек (Placeholder Debt)
 - `Telegram URL`: пока не задана финальная ссылка на канал/чат студии Velavant в `data/site.json` (закрыть на Этапе 2–3 при наличии ссылки либо скрывать кнопку, если поле пустое).
