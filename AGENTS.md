@@ -9,6 +9,7 @@ Stack: Node.js (zero-dependency static site generator) + чистый HTML5/CSS3
 - Lint / Validate: `node scripts/validate.js` (проверка ссылок, i18n RU/EN, `CNAME`, метатегов SEO/OG, структуры `data/*.json`, обязательных `privacy`-страниц)
 - Test: `node tests/test_site.js`
 - Run PC (локальный предпросмотр): `node scripts/serve.js` (поднимает `dist/` на `http://127.0.0.1:4173`)
+- Publish APKs (GitHub Releases `builds`): `powershell -ExecutionPolicy Bypass -File scripts/publish_apk.ps1` (опц. `-OnlyPorubezhye` / `-OnlyCrimsonDossier`)
 - Перед сдачей любой пользовательской задачи прогонять `Build + Lint/Validate + Test` + живой запуск `scripts/serve.js` и визуальную проверку скриншотов (desktop `1440×900` + mobile `390×844`) через `read_file` без ошибок консоли.
 
 ## Hard rules
