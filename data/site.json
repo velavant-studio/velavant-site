@@ -1,0 +1,249 @@
+{
+  "brand": "Velavant",
+  "brandRu": "Велавант",
+  "domain": "velavant.ru",
+  "baseUrl": "https://velavant.ru",
+  "email": "support@velavant.ru",
+  "telegramUrl": "",
+  "copyrightYear": 2026,
+  "brandAssets": {
+    "mark": "/assets/brand/velavant_mark_512.png",
+    "logo512": "/assets/brand/velavant_logo_512.png",
+    "logo1024": "/assets/brand/velavant_logo_1024.png",
+    "logo216": "/assets/brand/velavant_logo_216.png"
+  },
+  "i18n": {
+    "ru": {
+      "htmlLang": "ru",
+      "locale": "ru_RU",
+      "siteTitle": "Velavant — Независимая студия разработки игр и приложений",
+      "siteDescription": "Официальный сайт студии Velavant. Атмосферные инди-игры без рекламы и доната: Порубежье, Subterra и новые проекты.",
+      "skipToContent": "Перейти к содержанию",
+      "nav": {
+        "games": "Игры",
+        "inDev": "В разработке",
+        "studio": "О студии",
+        "support": "Поддержка",
+        "press": "Пресс-кит",
+        "privacy": "Privacy"
+      },
+      "aria": {
+        "homeLink": "Velavant — Главная",
+        "mainNav": "Основная навигация",
+        "langSwitch": "Выбор языка",
+        "openMenu": "Открыть меню",
+        "closeMenu": "Закрыть меню",
+        "breadcrumb": "Навигационная цепочка",
+        "lightboxClose": "Закрыть просмотр",
+        "lightboxPrev": "Предыдущий скриншот",
+        "lightboxNext": "Следующий скриншот"
+      },
+      "hero": {
+        "eyebrow": "Независимая студия разработки · velavant.ru",
+        "titleMain": "Игры с характером.",
+        "titleAccent": "Без лишнего шума.",
+        "lead": "Создаём атмосферные тактические стратегии и выживачи с ручной графикой, выверенным ритмом и честным отношением к игроку — без рекламы, сундуков и скрытой телеметрии.",
+        "ctaPrimary": "Смотреть релизы",
+        "ctaSecondary": "Поддержка и Privacy",
+        "trust": [
+          "0 трекеров и cookie",
+          "Честный офлайн-приоритет",
+          "Политики RU / EN для сторов"
+        ],
+        "emblemAlt": "Логотип студии Velavant — два паруса-крыла и четырёхлучевая звезда",
+        "emblemLeft": "INDIE GAME STUDIO",
+        "emblemRight": "VELAVANT.RU"
+      },
+      "sections": {
+        "releasesEyebrow": "Релизы студии",
+        "releasesTitle": "Вышло и доступно",
+        "releasesNote": "Прямой переход в стор и на юридическую страницу проекта",
+        "inDevEyebrow": "В разработке",
+        "inDevTitle": "Следующий мир Velavant",
+        "inDevNote": "Активная разработка — без заглушек и битых кнопок сторов",
+        "studioEyebrow": "О студии",
+        "studioTitle": "Принципы Velavant",
+        "contactsEyebrow": "Поддержка и пресс-кит",
+        "contactsTitle": "Связаться со студией",
+        "contactsSub": "Вопросы по играм, сообщения об ошибках, обращения правообладателей, сторов и прессы. Отвечаем напрямую, без автоответчиков.",
+        "legalTitle": "Политики конфиденциальности (RU + EN)",
+        "legalStudio": "Общая политика Velavant"
+      },
+      "pillars": [
+        {
+          "icon": "star",
+          "title": "Честный геймплей",
+          "text": "Никакой рекламы между боями, таймеров энергии и pay-to-win. Игры уважают время игрока и работают по прозрачным правилам."
+        },
+        {
+          "icon": "shield",
+          "title": "Ноль трекеров",
+          "text": "На velavant.ru нет счётчиков, рекламных пикселей и cookie-баннеров. Для каждого проекта доступны открытые политики RU и EN."
+        },
+        {
+          "icon": "device",
+          "title": "Выверенная атмосфера",
+          "text": "Авторская визуальная эстетика, тактильный звук и отзывчивое управление под смартфоны и ПК без перегруженных меню."
+        }
+      ],
+      "buttons": {
+        "details": "Подробнее",
+        "projectPage": "Страница проекта",
+        "privacyShort": "Privacy (RU / EN)",
+        "copyEmail": "Скопировать почту",
+        "writeEmail": "Написать письмо",
+        "telegram": "Telegram студии",
+        "pressKit": "Пресс-кит",
+        "supportPage": "Центр поддержки",
+        "backHome": "На главную",
+        "allProjects": "Все игры",
+        "openFull": "Увеличить скриншот"
+      },
+      "projectPage": {
+        "home": "Главная",
+        "projects": "Проекты",
+        "aboutTitle": "О проекте",
+        "featuresEyebrow": "Ключевые особенности",
+        "featuresTitle": "Что ждёт внутри",
+        "galleryEyebrow": "Галерея",
+        "galleryTitle": "Скриншоты из игры",
+        "galleryNote": "Нажмите на любой кадр, чтобы открыть в полном размере",
+        "specsEyebrow": "Технические детали",
+        "specsTitle": "Системные требования и политика",
+        "privacyBoxTitle": "Конфиденциальность и данные",
+        "privacyBoxCta": "Открыть Privacy Policy (RU / EN)",
+        "versionLabel": "Версия",
+        "platformsLabel": "Платформы",
+        "ageLabel": "Возраст",
+        "packageLabel": "ID пакета",
+        "wipLabel": "WORK IN PROGRESS"
+      },
+      "footer": {
+        "note": "Статический сайт без трекеров и cookie",
+        "copiedToast": "Адрес support@velavant.ru скопирован"
+      },
+      "notFound": {
+        "title": "404 — Страница не найдена · Velavant",
+        "eyebrow": "Ошибка 404",
+        "heading": "Страница не найдена",
+        "text": "Похоже, эта ссылка устарела или указана с опечаткой. Вы можете вернуться на главную витрину или открыть политики конфиденциальности."
+      }
+    },
+    "en": {
+      "htmlLang": "en",
+      "locale": "en_US",
+      "siteTitle": "Velavant — Independent Game & App Development Studio",
+      "siteDescription": "Official website of Velavant Studio. Atmospheric indie games with zero ads or pay-to-win: Porubezhye, Subterra, and upcoming titles.",
+      "skipToContent": "Skip to content",
+      "nav": {
+        "games": "Games",
+        "inDev": "In Development",
+        "studio": "Studio",
+        "support": "Support",
+        "press": "Press Kit",
+        "privacy": "Privacy"
+      },
+      "aria": {
+        "homeLink": "Velavant — Home",
+        "mainNav": "Primary navigation",
+        "langSwitch": "Language switch",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "breadcrumb": "Breadcrumb",
+        "lightboxClose": "Close preview",
+        "lightboxPrev": "Previous screenshot",
+        "lightboxNext": "Next screenshot"
+      },
+      "hero": {
+        "eyebrow": "Independent Game Studio · velavant.ru",
+        "titleMain": "Games with character.",
+        "titleAccent": "Zero clutter.",
+        "lead": "We craft atmospheric tactical strategies and survival games with handcrafted art, tight pacing, and fair design — no ads, no lootboxes, no hidden telemetry.",
+        "ctaPrimary": "Explore Releases",
+        "ctaSecondary": "Support & Privacy",
+        "trust": [
+          "0 trackers & cookies",
+          "Offline-first craft",
+          "RU / EN store policies"
+        ],
+        "emblemAlt": "Velavant studio emblem — twin sails-wings reaching toward a four-pointed star",
+        "emblemLeft": "INDIE GAME STUDIO",
+        "emblemRight": "VELAVANT.RU"
+      },
+      "sections": {
+        "releasesEyebrow": "Studio Releases",
+        "releasesTitle": "Out Now",
+        "releasesNote": "Direct store links and bilingual legal documentation",
+        "inDevEyebrow": "In Development",
+        "inDevTitle": "Next World from Velavant",
+        "inDevNote": "Active production — clean roadmap without dead store links",
+        "studioEyebrow": "About Studio",
+        "studioTitle": "Velavant Principles",
+        "contactsEyebrow": "Support & Press Kit",
+        "contactsTitle": "Get in Touch",
+        "contactsSub": "Player support, bug reports, store moderation inquiries, and press requests. Direct human replies.",
+        "legalTitle": "Privacy Policies (RU + EN)",
+        "legalStudio": "Velavant General Privacy Policy"
+      },
+      "pillars": [
+        {
+          "icon": "star",
+          "title": "Fair Gameplay",
+          "text": "No interstitial ads, stamina timers, or pay-to-win shortcuts. Every game respects player time with clear, honest mechanics."
+        },
+        {
+          "icon": "shield",
+          "title": "Zero Trackers",
+          "text": "velavant.ru runs with zero analytics scripts, ad pixels, or cookie banners. Clear RU & EN privacy policies are published for every title."
+        },
+        {
+          "icon": "device",
+          "title": "Crafted Atmosphere",
+          "text": "Distinct visual direction, tactile audio, and responsive ergonomics built for both mobile and desktop."
+        }
+      ],
+      "buttons": {
+        "details": "Game Details",
+        "projectPage": "Project Page",
+        "privacyShort": "Privacy (RU / EN)",
+        "copyEmail": "Copy Email",
+        "writeEmail": "Send Email",
+        "telegram": "Studio Telegram",
+        "pressKit": "Press Kit",
+        "supportPage": "Support Center",
+        "backHome": "Back to Home",
+        "allProjects": "All Games",
+        "openFull": "View full screenshot"
+      },
+      "projectPage": {
+        "home": "Home",
+        "projects": "Projects",
+        "aboutTitle": "About the Game",
+        "featuresEyebrow": "Key Features",
+        "featuresTitle": "What Awaits Inside",
+        "galleryEyebrow": "Gallery",
+        "galleryTitle": "In-Game Screenshots",
+        "galleryNote": "Click any screenshot to inspect it full-size",
+        "specsEyebrow": "Technical Details",
+        "specsTitle": "System Requirements & Privacy",
+        "privacyBoxTitle": "Privacy & Data Policy",
+        "privacyBoxCta": "Open Privacy Policy (RU / EN)",
+        "versionLabel": "Version",
+        "platformsLabel": "Platforms",
+        "ageLabel": "Age Rating",
+        "packageLabel": "Package ID",
+        "wipLabel": "WORK IN PROGRESS"
+      },
+      "footer": {
+        "note": "Static site with zero trackers or cookies",
+        "copiedToast": "Copied support@velavant.ru"
+      },
+      "notFound": {
+        "title": "404 — Page Not Found · Velavant",
+        "eyebrow": "Error 404",
+        "heading": "Page Not Found",
+        "text": "This link may be outdated or mistyped. Return to the studio home page or browse our privacy policies."
+      }
+    }
+  }
+}

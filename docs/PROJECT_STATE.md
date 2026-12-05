@@ -3,20 +3,24 @@
 Последнее обновление: `2026-12-05`
 
 ## Оперативный срез (NOW / NEXT)
-- **NOW (05.12.2026):** Завершён и утверждён владельцем **Этап 1 (`[якорь]`)**: утверждена палитра **B — Глубокий Индиго + Холодная Сталь** (`#090B12` / `#0F1014` + `#EEF2F8` / `#A0AABF` + `#5263F5` → `#6E82FF`, `0%` розового и жёлто-голубого), перекрашены все 4 файла бренд-пака Velavant (`velavant_logo_{1024,512,216}.png`, `velavant_mark_512.png`) в `K:\DEV\brand\velavant\` (архив 1D в `_archive_1d/`) и `assets/brand/`, синхронизированы `SecondBrain/20_projects/velavant-brand.md`, `AGENTS.md` и `docs/VISION.md`, обновлены `dev/anchor.html` и рендеры `1440×900` / `390×844` (`0` ошибок консоли, `0 px` переполнения).
-- **NEXT:** **Этап 2** — data-driven конфиги `data/site.json` и `data/projects.json` («Порубежье» + «Subterra», строго без «Бальзак ПЛЮС»), оптимизированные ассеты в `assets/projects/`, генератор `scripts/build.js` (`escapeHtml`, `CNAME`, `robots.txt`, `sitemap.xml`, `404.html`), локальный сервер `scripts/serve.js`, валидатор `scripts/validate.js`, автотесты `tests/test_site.js`, главная `/`, `/en/` и страницы проектов `/projects/<slug>/` + живая проверка `1440×900` / `390×844`.
-- **Стыки Этапа 1 → Этапа 2:**
-  - Токены палитры B зафиксированы в `dev/anchor.html` (`:root`) — перенести 1:1 в `src/styles/main.css`.
-  - В `assets/brand/` лежат финальные перекрашенные PNG (`velavant_logo_{1024,512,216}.png`, `velavant_mark_512.png`, фон `#0F1014` пиксель-в-пиксель).
-  - Картинки проектов брать из `K:\DEV\porubezhye\build\appgallery_upload\`, `K:\DEV\porubezhye\build\rustore_screenshots\`, `K:\DEV\subterra\scratch_renders\` и `K:\DEV\subterra\client\Builds\VisualAnchors\` с оптимизацией (WebP/PNG `< 350 КБ`).
+- **NOW (05.12.2026):** Завершён **Этап 2** — ядро генератора статики, data-driven конфиги и витрина проектов:
+  - Созданы `data/site.json` и `data/projects.json` («Порубежье» + «Subterra», строго без «Бальзак ПЛЮС»), оптимизированы 18 WebP/JPG ассетов в `assets/projects/porubezhye/` и `assets/projects/subterra/` (все `11–183 КБ`, `< 350 КБ`).
+  - Реализованы `scripts/utils.js` (`escapeHtml`, `sanitizeUrl`, защита изоляции брендов), `src/styles/main.css` (палитра B 1:1 + стили страниц проектов, мобильного меню и лайтбокса), `src/scripts/site.js`, `src/templates/layout.js`, `src/templates/pages.js`, `scripts/build.js` (13 маршрутов + `404.html`, `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`), `scripts/validate.js`, `scripts/serve.js` и `tests/test_site.js`.
+  - Приёмка: `build` (`13 routes`), `validate` (`14 HTML pages, 0 errors`), `tests` (`8/8 PASS`), живой обход `scripts/serve.js` в headless Edge (`1440×900` и `390×844` — `0` ошибок консоли, `0` битых картинок, `0 px` overflow, проверены мобильное меню и лайтбокс, скрины просмотрены через `read_file`).
+- **NEXT:** **Этап 3** — полная юридическая редакция двуязычных страниц `/privacy/`, `/privacy/porubezhye/`, `/privacy/subterra/` (под AppGallery, GetApps, Samsung Galaxy Store, RuStore, Google Play и 152-ФЗ) + `/terms/`, расширение `/support/` (FAQ, инструкции по багрепортам) и `/press/` (фактология студии, готовые цитаты/скрины проектов, пакет логотипов) + проверка в `validate.js` и `test_site.js`.
+- **Стыки Этапа 2 → Этапа 3:**
+  - `data/projects.json` (секции `privacy` и `stores`) — расширять структурированными полями для автогенерации полных политик (дата редакции, список разрешений, передача данных, возрастной рейтинг, контакты оператора) и шаблона для будущих проектов.
+  - `src/templates/pages.js`: функции `renderPrivacyIndexPage` (`L442–486`), `renderProjectPrivacyPage` (`L488–520`), `renderSupportPage` (`L522–566`), `renderPressPage` (`L568–634`) — сейчас содержат минимальную рабочую базу без 404; на Этапе 3 наполнить их полным юридическим текстом (RU+EN), добавить `renderTermsPage` (`/terms/`) и FAQ/пресс-кит.
+  - `scripts/build.js` (`L128–162`) и `scripts/validate.js` (`L97–112`) — подключить маршрут `/terms/` в генерацию, `sitemap.xml` и обязательные проверки `validateDist`.
+  - `src/styles/main.css` (`L756–834`) — базовые классы `.doc-card`, `.bilingual-grid`, `.brand-kit-grid` уже готовы; при необходимости дополнить стилями для `<details>` FAQ и структурированных юридических списков.
 
 ## Реестр временных заглушек (Placeholder Debt)
-- `Telegram URL`: пока не задана финальная ссылка на канал/чат студии Velavant в `data/site.json` (закрыть на Этапе 2–3 при наличии ссылки либо скрывать кнопку, если поле пустое).
-- `Ссылки на сторы`: по мере выхода «Порубежья» в AppGallery/GetApps/itch.io и др. дописываются в `data/projects.json` (для `RuStore` ссылка задаётся сразу, для «в разработке» отображается статус без битых кнопок).
-- `Скриншоты Subterra / Порубежье`: подобрать реальные оптимизированные скриншоты из репозиториев проектов на Этапе 2.
+- `Telegram URL`: поле `telegramUrl` в `data/site.json` пока пустое (кнопка корректно скрыта без битой ссылки; заполнить при появлении публичного канала/чата Velavant).
+- `Ссылки на сторы`: для «Порубежья» задана ссылка на RuStore (`ru.porubezhye.game`); ссылки на AppGallery/GetApps дописать в `data/projects.json` после публикации. Для «Subterra» (`in_dev`) кнопок сторов нет по контракту.
+- `Базовые редакции /privacy/, /support/, /press/` и отсутствие `/terms/`: минимально рабочие страницы без 404; полное юридическое и пресс-наполнение закрывается на Этапе 3.
 
 ## Команды проверки
 - `node scripts/build.js` — сборка статики в `dist/`.
-- `node scripts/validate.js` — валидация ссылок, SEO/OG, `CNAME` и политик конфиденциальности.
-- `node tests/test_site.js` — автотесты генератора и валидатора.
+- `node scripts/validate.js` — валидация ссылок, SEO/OG, `CNAME`, веса ассетов и политик конфиденциальности.
+- `node tests/test_site.js` — автотесты генератора, безопасности и валидатора.
 - `node scripts/serve.js` — локальный просмотр `http://127.0.0.1:4173`.

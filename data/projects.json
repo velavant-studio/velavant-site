@@ -1,0 +1,395 @@
+[
+  {
+    "slug": "porubezhye",
+    "status": "released",
+    "featured": true,
+    "order": 1,
+    "packageId": "ru.porubezhye.game",
+    "version": "1.0.2",
+    "ageRating": "12+",
+    "platforms": ["Android", "PC"],
+    "assets": {
+      "coverRu": "/assets/projects/porubezhye/cover_ru.webp",
+      "coverEn": "/assets/projects/porubezhye/cover_en.webp",
+      "ogImage": "/assets/projects/porubezhye/og.jpg",
+      "icon": "/assets/projects/porubezhye/icon.webp",
+      "screenshots": [
+        {
+          "src": "/assets/projects/porubezhye/01_menu.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — главное меню с живой заставкой Марены",
+            "en": "Porubezhye — main menu featuring animated Marena backdrop"
+          },
+          "caption": {
+            "ru": "Главное меню и дух вечной зимы Марены",
+            "en": "Main menu and Marena's eternal winter"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/02_battle.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — пошаговый 3D-бой дружины против нечисти на гексах 8×10",
+            "en": "Porubezhye — turn-based 3D combat on an 8×10 hex battlefield"
+          },
+          "caption": {
+            "ru": "Тактический 3D-бой на гексах 8×10",
+            "en": "Tactical 3D 8×10 hex combat"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/03_map.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — карта кампании Акта I со стоянками, дорогами и врагами",
+            "en": "Porubezhye — Act I campaign map with routes and landmarks"
+          },
+          "caption": {
+            "ru": "Карта похода Акта I: Долина, Топи, Чёрный бор",
+            "en": "Act I campaign map across frontier biomes"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/04_ostrog.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — панорамная 2.5D-диорама Острога с постройками и гарнизоном",
+            "en": "Porubezhye — panoramic 2.5D Ostrog fortress diorama"
+          },
+          "caption": {
+            "ru": "Острог: укрепления, кузня, капище и гарнизон",
+            "en": "Ostrog fortress management diorama"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/05_skills.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — Колесо умений воеводы с 11 школами развития",
+            "en": "Porubezhye — Hero Skill Wheel with 11 schools"
+          },
+          "caption": {
+            "ru": "Колесо умений: 11 школ и 13 чар двух кругов",
+            "en": "Skill Wheel: 11 schools and 13 spells"
+          }
+        },
+        {
+          "src": "/assets/projects/porubezhye/06_bestiary.webp",
+          "aspect": "portrait",
+          "alt": {
+            "ru": "Порубежье — иллюстрированный Бестиарий существ и примет нечисти",
+            "en": "Porubezhye — illustrated Bestiary and Slavic folklore omens"
+          },
+          "caption": {
+            "ru": "Былины и Бестиарий: 24 отряда и 12 примет",
+            "en": "Lore & Bestiary: 24 units and 12 omens"
+          }
+        }
+      ]
+    },
+    "stores": [
+      {
+        "id": "rustore",
+        "available": true,
+        "primary": true,
+        "url": "https://www.rustore.ru/catalog/app/ru.porubezhye.game",
+        "label": {
+          "ru": "Скачать в RuStore",
+          "en": "Get on RuStore"
+        }
+      }
+    ],
+    "privacy": {
+      "collectsData": false,
+      "offlineOnly": true,
+      "permissionsCount": 0,
+      "summary": {
+        "ru": "Игра полностью автономна: 0 разрешений Android, без учётных записей, рекламы, покупок и сторонних SDK-трекеров. Прогресс хранится локально на устройстве.",
+        "en": "100% offline game: 0 Android permissions, no accounts, no ads, no in-app purchases, and zero third-party tracking SDKs. Saves are stored locally on your device."
+      }
+    },
+    "ru": {
+      "title": "Порубежье",
+      "fullTitle": "Порубежье: Сказ о воеводе и Нави",
+      "statusLabel": "Релиз · Android / ПК",
+      "genre": "Пошаговая славянская тактика · Офлайн",
+      "shortDesc": "Сказ о воеводе и Нави в духе русской книжной графики. Отстраивайте Острог, ведите дружину в гексовые бои 8×10 и раскрывайте 12 примет нечисти в 5 главах кампании — без рекламы, энергии и доната.",
+      "longDesc": [
+        "Край острогов стоит на границе Нави и мира живых. Из-за реки ползёт ледяной туман, а с ним — орды нечисти: упыри, навки, волколаки, болотные колдуны и древние князья Нави.",
+        "Возглавьте дружину воеводы Долослава, укрепите Острог, соберите ратников и богатырей и защитите родную землю от вечной зимы Марены. Игра создана в традициях русской книжной иллюстрации, полностью работает без интернета и удобно управляется одной рукой в портретной ориентации."
+      ],
+      "tags": [
+        "Гексовая тактика 8×10",
+        "Офлайн-кампания",
+        "Без рекламы и доната",
+        "Одной рукой"
+      ],
+      "storesNote": "AppGallery и Xiaomi GetApps — готовится публикация",
+      "coverAlt": "Порубежье — пошаговая славянская тактика в стиле тёмного фэнтези",
+      "features": [
+        {
+          "title": "Тактические битвы на гексах 8×10",
+          "text": "Пошаговый 3D-бой с динамической шкалой инициативы, кострами, телеграфируемыми умениями нечисти, ответными ударами и механикой «Ведание нечисти» (12 примет с обетами и оберегами)."
+        },
+        {
+          "title": "24 вида 2.5D-анимированных отрядов",
+          "text": "12 воинов дружины (от Ратников и Лучников до Витязей, Кудесников и Святогоров) и 12 видов нечисти Нави, Леса и Воды с живыми боевыми позами и эффектами."
+        },
+        {
+          "title": "Колесо умений и 11 школ",
+          "text": "Развивайте воеводу в 11 школах, открывайте абсолютную способность «Слово Перуна» и применяйте 13 чар двух кругов."
+        },
+        {
+          "title": "Панорамная диорама Острога",
+          "text": "Возводите тын и вежи от осад, куйте оружие в кузне, проводите обряды в Капище и формируйте строй дружины."
+        },
+        {
+          "title": "Акт I с озвучкой (Пролог + 5 глав)",
+          "text": "Ночной пролог «Купальский брод» с видеокатсценами, 192 озвученных реплики, моральные развилки и итоговый «Свиток деяний»."
+        },
+        {
+          "title": "Вольная карта и Ратный двор",
+          "text": "Процедурные походы с «Походом недели» и 3 классами героя, а также Вольная сеча и 10 тактических загадок старца Ведагора."
+        }
+      ],
+      "systemRequirements": [
+        { "label": "Платформа", "value": "Android 7.0+ (API 24+, arm64-v8a) · ПК (Windows)" },
+        { "label": "Память", "value": "От 2 ГБ ОЗУ · ~220 МБ свободного места" },
+        { "label": "Интернет", "value": "Не требуется (100% офлайн)" },
+        { "label": "Разрешения Android", "value": "0 разрешений" },
+        { "label": "Язык игры", "value": "Русский (текст и озвучка)" }
+      ]
+    },
+    "en": {
+      "title": "Porubezhye",
+      "fullTitle": "Porubezhye: Slavic Tactics RPG",
+      "statusLabel": "Released · Android / PC",
+      "genre": "Turn-Based Slavic Tactics · Offline",
+      "shortDesc": "A dark Slavic folklore tactics game inspired by classic illustrated tales. Rebuild the Keep, lead your warband into 8×10 hex battles, and uncover 12 omens across a 5-chapter campaign — zero ads or paywalls.",
+      "longDesc": [
+        "A frontier of wooden fortresses stands on the border between the living world and Nav. Icy mist creeps across the river, bringing hordes of mythological creatures: upyrs, navkas, volkolaks, swamp warlocks, and ancient princes of Nav.",
+        "Lead Voivode Doloslav's warband, fortify your Ostrog, recruit warriors and bogatyrs, and defend your homeland from Marena's eternal winter. Built for effortless one-handed portrait play with zero ads, zero timers, and full offline support."
+      ],
+      "tags": [
+        "8×10 Hex Tactics",
+        "Offline Campaign",
+        "No Ads / No P2W",
+        "One-Hand Play"
+      ],
+      "storesNote": "AppGallery & Xiaomi GetApps — publishing in progress",
+      "coverAlt": "Porubezhye — dark Slavic folklore turn-based tactical RPG",
+      "features": [
+        {
+          "title": "Tactical 8×10 Hex Battles",
+          "text": "Classic turn-based 3D combat with an initiative timeline, campfires, telegraphed enemy skills, counterattacks, and the 12-omen Folklore system."
+        },
+        {
+          "title": "24 Animated 2.5D Units",
+          "text": "12 Druzhina warriors (6 base units and 6 upgrades) and 12 creatures of Nav, Forest, and Water with hand-drawn combat effects."
+        },
+        {
+          "title": "Skill Wheel & 11 Schools",
+          "text": "Customize your hero across 11 skill schools, unlock the ultimate Word of Perun, and master 13 spells across two magic circles."
+        },
+        {
+          "title": "Panoramic Ostrog Fortress",
+          "text": "Build palisades and watchtowers against sieges, forge weapons, perform rituals at the sanctuary, and command your garrison."
+        },
+        {
+          "title": "Act I Story Campaign",
+          "text": "Night prologue plus 5 chapters, 192 Russian-voiced dialogue lines, branching moral choices, and a final Chronicle of Deeds."
+        },
+        {
+          "title": "Free Map & Proving Grounds",
+          "text": "Procedural campaigns with weekly runs and 3 hero classes, plus Quick Skirmish and 10 handcrafted tactical puzzles."
+        }
+      ],
+      "systemRequirements": [
+        { "label": "Platform", "value": "Android 7.0+ (API 24+, arm64-v8a) · PC (Windows)" },
+        { "label": "Memory & Storage", "value": "2 GB RAM · ~220 MB free space" },
+        { "label": "Connection", "value": "Not required (100% offline)" },
+        { "label": "Android Permissions", "value": "0 permissions requested" },
+        { "label": "In-game Language", "value": "Russian (UI & voice acting)" }
+      ]
+    }
+  },
+  {
+    "slug": "subterra",
+    "status": "in_dev",
+    "featured": false,
+    "order": 2,
+    "packageId": "ru.velavant.subterra",
+    "version": {
+      "ru": "В разработке",
+      "en": "In Development"
+    },
+    "ageRating": "16+",
+    "platforms": ["Android", "PC"],
+    "assets": {
+      "coverRu": "/assets/projects/subterra/cover.webp",
+      "coverEn": "/assets/projects/subterra/cover.webp",
+      "inset": "/assets/projects/subterra/inset.webp",
+      "ogImage": "/assets/projects/subterra/og.jpg",
+      "icon": "/assets/brand/velavant_mark_512.png",
+      "screenshots": [
+        {
+          "src": "/assets/projects/subterra/01_expedition.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — вылазка в подземный сектор с узким конусом фонаря и видимой акустикой",
+            "en": "Subterra — underground raid with narrow flashlight cone and visible acoustics"
+          },
+          "caption": {
+            "ru": "Вылазка в темноту: конус фонаря и «видимая акустика»",
+            "en": "Expedition in the dark: flashlight cone and visible acoustics"
+          }
+        },
+        {
+          "src": "/assets/projects/subterra/02_shelter.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — многоуровневая 2D-диорама подземного шелтера",
+            "en": "Subterra — multi-level 2D diorama of the underground shelter"
+          },
+          "caption": {
+            "ru": "Многоуровневый шелтер: отсеки, жилая полка и хроника",
+            "en": "Multi-level shelter diorama and living quarters"
+          }
+        },
+        {
+          "src": "/assets/projects/subterra/03_boss.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — схватка с боссом биома Топляком в затопленном отсеке",
+            "en": "Subterra — biome boss encounter in a flooded sector"
+          },
+          "caption": {
+            "ru": "Опасности глубин: схватка с боссом биома",
+            "en": "Deep sector hazards: biome boss encounter"
+          }
+        },
+        {
+          "src": "/assets/projects/subterra/04_anomaly.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — крио-аномалия и ледяной шторм в подземном тоннеле",
+            "en": "Subterra — cryo whiteout anomaly inside an underground tunnel"
+          },
+          "caption": {
+            "ru": "Аномальные сдвиги: крио-буря и затопления",
+            "en": "Anomalous sector shifts: cryo storms and surges"
+          }
+        },
+        {
+          "src": "/assets/projects/subterra/05_loadout.webp",
+          "aspect": "landscape",
+          "alt": {
+            "ru": "Subterra — экран сборов в вылазку и именного вооружения отряда",
+            "en": "Subterra — squad loadout screen with named weapons"
+          },
+          "caption": {
+            "ru": "Снаряжение артели и именное оружие перед выходом",
+            "en": "Squad loadout and named weapons before deployment"
+          }
+        }
+      ]
+    },
+    "stores": [],
+    "privacy": {
+      "collectsData": false,
+      "offlineOnly": false,
+      "permissionsCount": 0,
+      "summary": {
+        "ru": "Проект находится в активной разработке. В автономном режиме данные хранятся только локально; сетевой кооперативный режим использует минимальный технический обмен для синхронизации сессии без рекламы и профилирования.",
+        "en": "Currently in active development. Standalone mode stores progress locally on device; optional online play uses minimal technical session sync with zero ad networks or user profiling."
+      }
+    },
+    "ru": {
+      "title": "Subterra",
+      "fullTitle": "Subterra — Подземный Extraction-выживач",
+      "statusLabel": "В разработке · Android / ПК",
+      "genre": "2D Extraction-выживач · Бункер и вылазки",
+      "shortDesc": "Сессионный подземный выживач в 2D-разрезе с прорывом к Ядру «Прометей-0». Управляйте отрядом в многоуровневом шелтере, выходите в темноту с узким конусом фонаря и «видимой акустикой», рискуя добычей ради спасения сектора.",
+      "longDesc": [
+        "Subterra соединяет уютную, но напряжённую жизнь в многоуровневом подземном шелтере с тактическими вылазками в 2D-разрезе к загадочному Ядру «Прометей-0».",
+        "За пределами гермодверей нет всевидящего радара: вы полагаетесь на узкий луч фонаря, хрупкий заряд батареи и «видимую акустику» — звуковые волны, которые предупреждают о шагах в темноте, но не раскрывают, кто именно ждёт за переборкой. Чем глубже спуск и ценнее добыча, тем выше ставка на эвакуацию к ревущему лифту."
+      ],
+      "tags": [
+        "Шелтер + вылазки",
+        "Свет и акустика",
+        "Онлайн / Автономно"
+      ],
+      "storesNote": "Страница в сторах появится ближе к открытому тестированию",
+      "coverAlt": "Subterra — подземный 2D Extraction-выживач",
+      "insetAlt": "Subterra — кадр вылазки в подземном бункере с конусом фонаря и видимой акустикой",
+      "features": [
+        {
+          "title": "Живой 2D-шелтер",
+          "text": "Развивайте отсеки, снаряжайте артель, храните хроники прошлых вылазок и готовьтесь к новым сдвигам аномалий."
+        },
+        {
+          "title": "Конус фонаря и «видимая акустика»",
+          "text": "Тьма скрывает тоннели, а каждый выстрел, шаг или скрежет расходится звуковой волной — слышно направление, но не силуэт угрозы."
+        },
+        {
+          "title": "Риск и эвакуация",
+          "text": "Вызывайте ревущий грузовой лифт, удерживайте периметр под натиском и решайте: рискнуть ради редкого ядра или уйти живым."
+        },
+        {
+          "title": "Сдвиги секторов и боссы биомов",
+          "text": "Затопления, паровые прорывы, крио-бури и уникальные хозяева глубин меняют привычные маршруты от вахты к вахте."
+        }
+      ],
+      "systemRequirements": [
+        { "label": "Статус", "value": "Активная разработка (pre-release)" },
+        { "label": "Целевые платформы", "value": "Android (landscape) · ПК (Windows)" },
+        { "label": "Режимы", "value": "Автономный сектор и онлайн-артели" },
+        { "label": "Монетизация", "value": "Без pay-to-win и скрытой рекламы" }
+      ]
+    },
+    "en": {
+      "title": "Subterra",
+      "fullTitle": "Subterra — 2D Underground Extraction Survival",
+      "statusLabel": "In Development · Android / PC",
+      "genre": "2D Extraction Survival · Shelter & Raids",
+      "shortDesc": "A session-based underground 2D extraction survival game focused on breaking through to the Prometheus-0 Core. Manage a multi-level bunker and venture into the dark with a narrow flashlight cone and visible acoustics.",
+      "longDesc": [
+        "Subterra blends atmospheric multi-level shelter management with tense 2D cross-section extraction raids pushing toward the mysterious Prometheus-0 Core.",
+        "Beyond the blast doors there is no omniscient minimap: you rely on a narrow flashlight beam, limited battery charge, and visible acoustics — sound ripples warning of movement in the dark without revealing what waits behind the bulkhead."
+      ],
+      "tags": [
+        "Shelter + Expeditions",
+        "Light & Acoustics",
+        "Online / Standalone"
+      ],
+      "storesNote": "Store pages will open ahead of public testing",
+      "coverAlt": "Subterra — 2D underground extraction survival game",
+      "insetAlt": "Subterra — underground expedition frame with flashlight cone and visible acoustics",
+      "features": [
+        {
+          "title": "Living 2D Shelter",
+          "text": "Upgrade bunker decks, equip your crew, track expedition chronicles, and prepare for incoming anomaly shifts."
+        },
+        {
+          "title": "Flashlight Cone & Visible Acoustics",
+          "text": "Darkness hides every corridor while footsteps and gunfire ripple as acoustic cues — tension without cheat-like wallhacks."
+        },
+        {
+          "title": "High-Stakes Extraction",
+          "text": "Call the roaring cargo elevator, hold the perimeter, and decide whether to push deeper or extract with what you found."
+        },
+        {
+          "title": "Sector Shifts & Biome Bosses",
+          "text": "Flood surges, steam ruptures, cryo whiteouts, and deep-sector bosses reshape routes across runs."
+        }
+      ],
+      "systemRequirements": [
+        { "label": "Status", "value": "Active Development (pre-release)" },
+        { "label": "Target Platforms", "value": "Android (landscape) · PC (Windows)" },
+        { "label": "Play Modes", "value": "Standalone sector & online crews" },
+        { "label": "Fair Play", "value": "No pay-to-win, no intrusive ads" }
+      ]
+    }
+  }
+]
