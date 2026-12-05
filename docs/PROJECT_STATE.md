@@ -11,7 +11,7 @@
 - **NEXT:** Сайт в продакшене. В дальнейшем при выходе новых сторов («Порубежье» в AppGallery/GetApps/Samsung), запуске Telegram-канала или релизе новых игр («Subterra» и др.) — обновлять `data/site.json` / `data/projects.json` и делать `git push` (автодеплой `.github/workflows/deploy.yml` обновит `velavant.ru` за ~30 сек).
 
 ## Реестр временных заглушек (Placeholder Debt)
-- `Telegram URL`: поле `telegramUrl` в `data/site.json` остаётся пустым до запуска публичного канала/чата Velavant (кнопка корректно скрыта без битой ссылки).
+- ~~`Telegram URL`~~ — **закрыто**: подключён официальный канал `https://t.me/velavant_studio` (и локальный бот-инструмент `K:\DEV\tools\velavant_tg.py` для постинга и выгрузки баг-репортов из чата).
 - `Ссылки на дополнительные сторы`: для «Порубежья» активна ссылка на RuStore (`ru.porubezhye.game`); ссылки на Huawei AppGallery / Xiaomi GetApps / Samsung Galaxy Store дописать в `data/projects.json` после публикации сборок. Для «Subterra» (`in_dev`) кнопок сторов нет по контракту.
 - Все технические, визуальные, юридические и релизные элементы v1 реализованы без заглушек (`0` lorem ipsum / `TODO`).
 
